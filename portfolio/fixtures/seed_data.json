@@ -1,0 +1,549 @@
+[
+{
+"model": "portfolio.skill",
+"pk": 1,
+"fields": {
+"name": "Python",
+"category": "language",
+"proficiency": 5,
+"icon": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 2,
+"fields": {
+"name": "JavaScript",
+"category": "language",
+"proficiency": 3,
+"icon": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 3,
+"fields": {
+"name": "SQL",
+"category": "language",
+"proficiency": 4,
+"icon": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 4,
+"fields": {
+"name": "C",
+"category": "language",
+"proficiency": 3,
+"icon": "",
+"order": 4
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 5,
+"fields": {
+"name": "Dart (Flutter)",
+"category": "language",
+"proficiency": 3,
+"icon": "",
+"order": 5
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 6,
+"fields": {
+"name": "Django",
+"category": "backend",
+"proficiency": 5,
+"icon": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 7,
+"fields": {
+"name": "Flask",
+"category": "backend",
+"proficiency": 4,
+"icon": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 8,
+"fields": {
+"name": "REST APIs",
+"category": "backend",
+"proficiency": 5,
+"icon": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 9,
+"fields": {
+"name": "SQLAlchemy",
+"category": "backend",
+"proficiency": 4,
+"icon": "",
+"order": 4
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 10,
+"fields": {
+"name": "Jinja2",
+"category": "backend",
+"proficiency": 4,
+"icon": "",
+"order": 5
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 11,
+"fields": {
+"name": "ORM & Authentication",
+"category": "backend",
+"proficiency": 4,
+"icon": "",
+"order": 6
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 12,
+"fields": {
+"name": "PostgreSQL",
+"category": "database",
+"proficiency": 4,
+"icon": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 13,
+"fields": {
+"name": "MySQL",
+"category": "database",
+"proficiency": 3,
+"icon": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 14,
+"fields": {
+"name": "SQLite",
+"category": "database",
+"proficiency": 4,
+"icon": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 15,
+"fields": {
+"name": "Software Architecture",
+"category": "engineering",
+"proficiency": 4,
+"icon": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 16,
+"fields": {
+"name": "SOLID Principles",
+"category": "engineering",
+"proficiency": 4,
+"icon": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 17,
+"fields": {
+"name": "UML & Modelling",
+"category": "engineering",
+"proficiency": 4,
+"icon": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 18,
+"fields": {
+"name": "MVC / Layered Architecture",
+"category": "engineering",
+"proficiency": 4,
+"icon": "",
+"order": 4
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 19,
+"fields": {
+"name": "Requirements Engineering",
+"category": "engineering",
+"proficiency": 4,
+"icon": "",
+"order": 5
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 20,
+"fields": {
+"name": "Git Flow",
+"category": "engineering",
+"proficiency": 4,
+"icon": "",
+"order": 6
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 21,
+"fields": {
+"name": "LLMs & Prompt Engineering",
+"category": "ai",
+"proficiency": 4,
+"icon": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 22,
+"fields": {
+"name": "AI APIs (Claude Vision, etc.)",
+"category": "ai",
+"proficiency": 4,
+"icon": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 23,
+"fields": {
+"name": "Generative AI",
+"category": "ai",
+"proficiency": 4,
+"icon": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 24,
+"fields": {
+"name": "Intelligent Systems",
+"category": "ai",
+"proficiency": 4,
+"icon": "",
+"order": 4
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 25,
+"fields": {
+"name": "Git & GitHub",
+"category": "tool",
+"proficiency": 5,
+"icon": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 26,
+"fields": {
+"name": "VS Code / PyCharm",
+"category": "tool",
+"proficiency": 5,
+"icon": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 27,
+"fields": {
+"name": "Postman",
+"category": "tool",
+"proficiency": 4,
+"icon": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.skill",
+"pk": 28,
+"fields": {
+"name": "Figma (basic)",
+"category": "tool",
+"proficiency": 2,
+"icon": "",
+"order": 4
+}
+},
+{
+"model": "portfolio.project",
+"pk": 1,
+"fields": {
+"title": "AgroIntel AI",
+"slug": "agrointel-ai",
+"tagline": "An intelligent agriculture platform for diagnostics, planning and decision-making.",
+"description": "AgroIntel AI supports farmers through intelligent diagnostics, planning and decision-making, combining a modular Django/Flask backend with AI-driven analysis to help small and medium producers make better decisions.",
+"technologies": "Python, Django, Flask, SQLite, REST APIs, AI",
+"icon": "leaf",
+"github_url": "https://github.com/dianobudimboja",
+"live_url": "",
+"is_featured": true,
+"order": 1,
+"created_at": "2026-01-01T00:00:00Z"
+}
+},
+{
+"model": "portfolio.project",
+"pk": 2,
+"fields": {
+"title": "MedIntel",
+"slug": "medintel",
+"tagline": "A HealthTech platform assisting clinical decision-making with AI-powered image analysis.",
+"description": "MedIntel combines Artificial Intelligence and backend engineering to assist clinical decision-making, integrating the Claude Vision API for medical image analysis on top of a Flask + SQLAlchemy backend. Flagship HealthTech product of the Cientificando initiative.",
+"technologies": "Python, Flask, Django, SQLAlchemy, Claude Vision API, REST APIs",
+"icon": "activity",
+"github_url": "https://github.com/dianobudimboja",
+"live_url": "",
+"is_featured": true,
+"order": 2,
+"created_at": "2026-01-01T00:00:00Z"
+}
+},
+{
+"model": "portfolio.project",
+"pk": 3,
+"fields": {
+"title": "Conta Certa",
+"slug": "conta-certa",
+"tagline": "Financial management made simple for small entrepreneurs.",
+"description": "An intelligent financial management system designed to simplify day-to-day business management for small entrepreneurs, with a Flutter mobile front-end backed by Django/Flask services.",
+"technologies": "Python, Flask, Django, SQLite, Flutter",
+"icon": "wallet",
+"github_url": "https://github.com/dianobudimboja",
+"live_url": "",
+"is_featured": true,
+"order": 3,
+"created_at": "2026-01-01T00:00:00Z"
+}
+},
+{
+"model": "portfolio.project",
+"pk": 4,
+"fields": {
+"title": "Cientificando",
+"slug": "cientificando",
+"tagline": "A science communication initiative on Computer Science, AI and emerging tech.",
+"description": "A project dedicated to producing scientific content and communicating Computer Science and Artificial Intelligence concepts to a wider audience \u2014 the umbrella initiative behind MedIntel.",
+"technologies": "Science Communication, Computer Science, AI",
+"icon": "flask",
+"github_url": "https://github.com/dianobudimboja",
+"live_url": "",
+"is_featured": true,
+"order": 4,
+"created_at": "2026-01-01T00:00:00Z"
+}
+},
+{
+"model": "portfolio.certificate",
+"pk": 1,
+"fields": {
+"title": "Frontend Development (HTML, CSS, JavaScript)",
+"issuer": "Alura",
+"year": 2023,
+"credential_url": "",
+"order": 1
+}
+},
+{
+"model": "portfolio.certificate",
+"pk": 2,
+"fields": {
+"title": "Backend Development with JavaScript",
+"issuer": "Alura",
+"year": 2023,
+"credential_url": "",
+"order": 2
+}
+},
+{
+"model": "portfolio.certificate",
+"pk": 3,
+"fields": {
+"title": "Certificate of Participation \u2014 ANGOTIC 2026",
+"issuer": "ANGOTIC",
+"year": 2026,
+"credential_url": "",
+"order": 3
+}
+},
+{
+"model": "portfolio.certificate",
+"pk": 4,
+"fields": {
+"title": "Certificate of Participation \u2014 LISPA JumpStart, 3rd Edition",
+"issuer": "LISPA",
+"year": 2026,
+"credential_url": "",
+"order": 4
+}
+},
+{
+"model": "portfolio.certificate",
+"pk": 5,
+"fields": {
+"title": "Winner \u2014 PMI Summit Hackathon Angola",
+"issuer": "PMI",
+"year": 2026,
+"credential_url": "",
+"order": 5
+}
+},
+{
+"model": "portfolio.timelineevent",
+"pk": 1,
+"fields": {
+"year": "2022",
+"title": "Learned Python",
+"description": "Started with Python, then explored frontend basics.",
+"order": 1
+}
+},
+{
+"model": "portfolio.timelineevent",
+"pk": 2,
+"fields": {
+"title": "Moved into backend development",
+"year": "2023",
+"description": "Focused on Flask, Django and REST API design.",
+"order": 2
+}
+},
+{
+"model": "portfolio.timelineevent",
+"pk": 3,
+"fields": {
+"year": "2023",
+"title": "First independent projects",
+"description": "Built the first versions of Conta Certa and Cientificando.",
+"order": 3
+}
+},
+{
+"model": "portfolio.timelineevent",
+"pk": 4,
+"fields": {
+"year": "2025",
+"title": "Hackathons & startup programmes",
+"description": "Participated in Acelera Angola (Orange Corners), LISPA, and the PMI Project Summit Hackathon.",
+"order": 4
+}
+},
+{
+"model": "portfolio.timelineevent",
+"pk": 5,
+"fields": {
+"year": "2025",
+"title": "Software Engineering & Artificial Intelligence",
+"description": "Deepened focus on software architecture, SOLID principles, and applied AI \u2014 shipping AgroIntel AI and MedIntel.",
+"order": 5
+}
+},
+{
+"model": "portfolio.program",
+"pk": 1,
+"fields": {
+"name": "Project Summit Hackathon",
+"role": "Winner",
+"year": 2026,
+"order": 1
+}
+},
+{
+"model": "portfolio.program",
+"pk": 2,
+"fields": {
+"name": "Acelera Angola (Orange Corners)",
+"role": "Participant",
+"year": null,
+"order": 2
+}
+},
+{
+"model": "portfolio.program",
+"pk": 3,
+"fields": {
+"name": "LISPA Innovation Programme",
+"role": "Participant",
+"year": null,
+"order": 3
+}
+},
+{
+"model": "portfolio.statistic",
+"pk": 1,
+"fields": {
+"value": "4+",
+"label": "Main Projects",
+"order": 1
+}
+},
+{
+"model": "portfolio.statistic",
+"pk": 2,
+"fields": {
+"value": "3+",
+"label": "Innovation Programmes",
+"order": 2
+}
+},
+{
+"model": "portfolio.statistic",
+"pk": 3,
+"fields": {
+"value": "10+",
+"label": "Technologies",
+"order": 3
+}
+},
+{
+"model": "portfolio.statistic",
+"pk": 4,
+"fields": {
+"value": "100%",
+"label": "Continuous Learning",
+"order": 4
+}
+}
+]

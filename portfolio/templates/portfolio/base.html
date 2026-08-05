@@ -1,0 +1,121 @@
+{% load static %}{% load portfolio_icons %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block meta_title %}{{ meta_title|default:default_meta_title }}{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}{{ meta_description|default:default_meta_description }}{% endblock %}">
+<meta name="author" content="Diano C. Budimbo Já">
+<meta name="keywords" content="Diano C. Budimbo Já, Diano Budimbo, backend developer Angola, Python developer Luanda, Django developer, Flask developer, software engineer Angola, artificial intelligence Angola, AI developer Luanda, REST API developer, Computer Science student Angola">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ site_url }}{{ canonical_path }}">
+
+<!-- Open Graph / Facebook / LinkedIn -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:title" content="{% block og_title %}{{ meta_title|default:default_meta_title }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ meta_description|default:default_meta_description }}{% endblock %}">
+<meta property="og:url" content="{{ site_url }}{{ canonical_path }}">
+<meta property="og:image" content="{{ site_url }}{{ default_og_image }}">
+<meta property="profile:first_name" content="Diano">
+<meta property="profile:last_name" content="Budimbo Já">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title|default:default_meta_title }}">
+<meta name="twitter:description" content="{{ meta_description|default:default_meta_description }}">
+<meta name="twitter:image" content="{{ site_url }}{{ default_og_image }}">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%233B82F6' font-family='monospace'>D</text></svg>">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+
+<!-- Structured data: Person + WebSite for rich results (Google, Bing, AI answer engines) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Diano C. Budimbo Já",
+  "alternateName": "Diano Budimbo",
+  "url": "{{ site_url }}",
+  "image": "{{ site_url }}{{ default_og_image }}",
+  "jobTitle": "Backend Developer & Software Engineer",
+  "description": "{{ default_meta_description }}",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Luanda",
+    "addressCountry": "Angola"
+  },
+  "email": "mailto:diano.budimboja@gmail.com",
+  "sameAs": [
+    "https://github.com/dianobudimboja",
+    "https://linkedin.com/in/dianobudimboja"
+  ],
+  "knowsAbout": [
+    "Python", "Django", "Flask", "REST APIs", "Software Architecture",
+    "Artificial Intelligence", "Machine Learning", "PostgreSQL", "Software Engineering"
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Instituto Superior Politécnico Metropolitano de Angola (IMETRO)"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site_name }}",
+  "url": "{{ site_url }}"
+}
+</script>
+
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar" aria-label="Primary">
+  <div class="container">
+    <a href="#home" class="nav-logo">diano<span>.</span>dev</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="{% url 'portfolio:home' %}#contact" class="btn btn-sm">Let's Talk</a>
+      <a href="{% static 'portfolio/files/Diano_Budimbo_Ja_CV.pdf' %}" class="btn btn-primary btn-sm">{% icon 'download' size=15 %} View Resume</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="icon-menu">{% icon 'menu' size=20 %}</span>
+        <span class="icon-close" hidden>{% icon 'close' size=20 %}</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; width:100%;">
+    <span>Designed &amp; developed by <strong>Diano C. Budimbo Já</strong></span>
+    <span>&copy; {% now "Y" %} — Built with Django, engineering and curiosity.</span>
+  </div>
+</footer>
+
+<script src="{% static 'portfolio/js/main.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
