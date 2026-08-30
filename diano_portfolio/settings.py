@@ -6,6 +6,7 @@ Portfolio site for Diano C. Budimbo Já — Backend Developer / Software Enginee
 
 from pathlib import Path
 import os
+# pyrefly: ignore [missing-import]
 import dj_database_url
 from dotenv import load_dotenv
 
