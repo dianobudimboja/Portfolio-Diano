@@ -1,278 +1,226 @@
 {% extends "portfolio/base.html" %}
-{% load static %}
-{% load portfolio_icons %}
+{% load static i18n portfolio_tags %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site_url }}/#person",
+      "name": "{{ person.name }}",
+      "alternateName": ["Diano Budimbo Já", "Diano Budimbo", "Cientista Budimbo"],
+      "url": "{{ site_url }}/",
+      "image": "{{ site_url }}{% static 'portfolio/img/diano-square-512.jpg' %}",
+      "jobTitle": "{% translate "Engenheiro de Software" %}",
+      "description": "{% translate "Engenheiro de software em Luanda, Angola. Construo backends em Python e Django, interfaces em React e produtos que usam inteligência artificial." %}",
+      "email": "mailto:{{ person.email }}",
+      "address": {"@type": "PostalAddress", "addressLocality": "Luanda", "addressCountry": "AO"},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Instituto Superior Politécnico Metropolitano de Angola (IMETRO)"},
+      "worksFor": {"@type": "Organization", "name": "Cientificando", "url": "{{ person.cientificando }}"},
+      "knowsAbout": ["Python", "Django", "Django REST Framework", "React", "React Native", "PostgreSQL", "Software Architecture", "Artificial Intelligence"],
+      "knowsLanguage": ["pt", "en"],
+      "sameAs": ["{{ person.github }}", "{{ person.linkedin }}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site_url }}/#website",
+      "url": "{{ site_url }}/",
+      "name": "{{ person.name }}",
+      "inLanguage": ["pt-AO", "en"],
+      "publisher": {"@id": "{{ site_url }}/#person"}
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
-
-<!-- ===================== HERO ===================== -->
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-copy reveal">
-      <div class="hero-role">Computer Science Student · Backend Developer</div>
-      <h1>Diano C. Budimbo Já</h1>
-      <div class="hero-roles-list">
-        <span class="pill">Software Engineering</span>
-        <span class="pill">Artificial Intelligence</span>
-        <span class="pill">Backend Development</span>
-      </div>
-      <p class="hero-desc">
-        Building software that solves real-world problems through
-        <strong>Software Engineering</strong> and <strong>Artificial Intelligence</strong>.
-      </p>
-      <div class="hero-actions">
-        <a href="{% static 'portfolio/files/Diano_Budimbo_Ja_CV.pdf' %}" class="btn btn-primary" download>{% icon 'download' size=16 %} Download CV</a>
-        <a href="https://github.com/dianobudimboja" class="btn" target="_blank" rel="noopener">{% icon 'code' size=16 %} GitHub</a>
-        <a href="https://linkedin.com/in/dianobudimboja" class="btn" target="_blank" rel="noopener">{% icon 'link-out' size=16 %} LinkedIn</a>
-        <a href="#contact" class="btn">{% icon 'mail' size=16 %} Contact Me</a>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__role">{% translate "Engenheiro de software em Luanda, Angola" %}</p>
+      <h1 class="hero__name" id="hero-title">Diano C.<br>Budimbo Já</h1>
+      <p class="hero__lead">{% translate "Construo backends em Python e Django, interfaces em React e produtos que usam inteligência artificial para resolver problemas reais — da agricultura ao arrendamento." %}</p>
+      <p class="availability"><span class="availability__dot" aria-hidden="true"></span>{% translate "Disponível para funções Full Stack e Backend" %}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#projectos">{% translate "Ver projectos" %}</a>
+        <a class="button" href="{% static cv_static_path %}" download>{% icon 'download' 16 %}{% translate "Descarregar CV" %}</a>
       </div>
     </div>
-
-    <div class="terminal reveal" aria-hidden="true">
-      <div class="terminal-bar">
-        <span class="terminal-dot red"></span>
-        <span class="terminal-dot yellow"></span>
-        <span class="terminal-dot green"></span>
-        <span class="terminal-title">dianobudimboja@software_engineer:~</span>
-      </div>
-      <div class="terminal-body">
-        <div class="terminal-line"><span class="terminal-prompt">$</span> whoami</div>
-        <div class="terminal-line terminal-output" id="terminal-output" data-text="Diano C. Budimbo Já
-Backend Developer · Software Engineer
-Stack: Python / Django / Flask
-Focus: REST APIs, Software Architecture, AI
-Based in Luanda, Angola"></div><span class="terminal-cursor"></span>
-      </div>
-    </div>
+    <figure class="hero__portrait">
+      <picture>
+        <source type="image/webp" srcset="{% static 'portfolio/img/diano-480.webp' %} 480w, {% static 'portfolio/img/diano-800.webp' %} 800w, {% static 'portfolio/img/diano-1000.webp' %} 1000w" sizes="(min-width: 960px) 40vw, 90vw">
+        <img src="{% static 'portfolio/img/diano-800.jpg' %}" width="800" height="1000" alt="{% translate "Retrato de Diano C. Budimbo Já" %}" fetchpriority="high">
+      </picture>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>{% translate "Formação" %}</dt><dd>{% translate "Ciência da Computação, 3.º ano — IMETRO" %}</dd></div>
+      <div><dt>{% translate "Actualmente" %}</dt><dd>{% translate "Fundador e engenheiro de software na Cientificando" %}</dd></div>
+      <div><dt>{% translate "Stack principal" %}</dt><dd>Python, Django, React, PostgreSQL</dd></div>
+      <div><dt>{% translate "Distinção" %}</dt><dd>{% translate "Vencedor do PMI Angola Hackathon 2026" %}</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ===================== ABOUT ===================== -->
-<section class="about" id="about">
-  <div class="container">
-    <div class="about-text reveal">
-      <div class="eyebrow">About me</div>
-      <h2>Engineering software with intent</h2>
-      <p>
-        I am a Computer Science student, and I work personally as
-        Software Engineer, Backend Developer and Artificial Intelligence.
-      </p>
-      <p>
-        I enjoy designing scalable software architectures, building robust
-        backend systems and developing intelligent solutions capable of
-        solving real-world challenges.
-      </p>
-      <p>
-        My primary interests are software architecture, REST API development,
-        database design, and integrating Artificial Intelligence into
-        practical applications — from agriculture to healthcare to finance.
-      </p>
-      <p>
-        I continuously sharpen my skills through independent projects,
-        hackathons, startup programmes and continuous learning. My goal is to
-        build technology that creates measurable impact across Africa and
-        beyond.
-      </p>
+<section class="section" id="projectos" aria-labelledby="projectos-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="projectos-title">{% translate "Projectos" %}</h2>
+      <p>{% translate "Produtos que concebi e construo, com o estado real de cada um. Abra um projecto para ver o problema, a solução e as decisões técnicas." %}</p>
+    </header>
 
-      <div class="about-cards">
-        <div class="mini-card">{% icon 'layers' size=18 %}Backend Development</div>
-        <div class="mini-card">{% icon 'code' size=18 %}Software Engineering</div>
-        <div class="mini-card">{% icon 'cpu' size=18 %}Artificial Intelligence</div>
-        <div class="mini-card">{% icon 'target' size=18 %}Problem Solving</div>
-      </div>
-    </div>
-
-    <div class="about-photo reveal">
-      <img src="{% static 'portfolio/images/profile.jpg' %}" alt="Portrait of Diano C. Budimbo Já, backend developer and software engineer" loading="lazy" width="340" height="420">
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SKILLS ===================== -->
-<section id="skills">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Technical skills</div>
-      <h2>Tools of the trade</h2>
-      <p>Languages, frameworks and practices used to design and ship backend systems.</p>
-    </div>
-    <div class="skills-grid reveal">
-      {% for group in skill_groups %}
-      <div class="skill-group">
-        <h3>{% icon group.icon size=15 %}{{ group.label }}</h3>
-        {% for skill in group.skills %}
-        <div class="skill-row">
-          <span>{{ skill.name }}</span>
-          <span class="skill-dots" aria-label="Proficiency {{ skill.proficiency }} out of 5">
-            {% for i in "12345" %}<span class="dot{% if forloop.counter <= skill.proficiency %} filled{% endif %}"></span>{% endfor %}
-          </span>
-        </div>
-        {% endfor %}
-      </div>
-      {% empty %}
-      <p style="color:var(--text-secondary)">Skills will appear here once added in the admin panel.</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PROJECTS ===================== -->
-<section id="projects">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Selected work</div>
-      <h2>Projects</h2>
-      <p>Platforms built end-to-end — architecture, backend, database design and, where relevant, AI integration.</p>
-    </div>
-    <div class="projects-grid reveal">
+    <ol class="registry" role="list">
       {% for project in projects %}
-      <div class="project-card">
-        <div class="project-icon">{% icon project.icon|default:"layers" size=22 %}</div>
-        <h3>{{ project.title }}</h3>
-        <p class="tagline">{{ project.tagline }}</p>
-        <div class="tech-tags">
-          {% for tech in project.tech_list %}<span class="tech-tag">{{ tech }}</span>{% endfor %}
-        </div>
-        <div class="project-links">
-          {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">{% icon 'code' size=14 %} GitHub</a>{% endif %}
-          {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">{% icon 'link-out' size=14 %} Live</a>{% endif %}
-        </div>
-      </div>
-      {% empty %}
-      <p style="color:var(--text-secondary)">Projects will appear here once added in the admin panel.</p>
+      <li class="registry__row">
+        <a class="registry__link" href="{{ project.get_absolute_url }}">
+          <span class="registry__main">
+            <span class="registry__name">{{ project.name }}</span>
+            <span class="registry__summary">{{ project|t:'summary' }}</span>
+          </span>
+          <span class="registry__domain">{{ project|t:'domain' }}</span>
+          <span class="registry__stack">{% for tech in project.stack|slice:":4" %}<span>{{ tech|loc }}</span>{% endfor %}</span>
+          <span class="status status--{{ project.status }}">{{ project.get_status_display }}</span>
+          <span class="registry__year">{{ project.year }}</span>
+          <span class="registry__go" aria-hidden="true">{% icon 'arrow-right' 18 %}</span>
+        </a>
+      </li>
       {% endfor %}
-    </div>
+    </ol>
+
+    {% if other_projects %}
+    <h3 class="subhead">{% translate "Hackathons, protótipos e projectos académicos" %}</h3>
+    <ul class="compact-list" role="list">
+      {% for project in other_projects %}
+      <li>
+        <a href="{{ project.get_absolute_url }}">
+          <span class="compact-list__name">{{ project.name }}</span>
+          <span class="compact-list__text">{{ project|t:'summary' }}</span>
+          <span class="compact-list__meta">{% if project.recognition_pt %}<strong>{{ project|t:'recognition' }}</strong>{% else %}{{ project.get_status_display }}{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 </section>
 
-<!-- ===================== TIMELINE ===================== -->
-<section id="journey">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Journey</div>
-      <h2>How I got here</h2>
-    </div>
-    <div class="timeline reveal">
-      {% for event in timeline_events %}
-      <div class="timeline-item">
-        <div class="timeline-year">{{ event.year }}</div>
-        <h3>{{ event.title }}</h3>
-        {% if event.description %}<p>{{ event.description }}</p>{% endif %}
-      </div>
-      {% empty %}
-      <p style="color:var(--text-secondary)">Timeline milestones will appear here once added in the admin panel.</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CERTIFICATES ===================== -->
-<section id="certificates">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Credentials</div>
-      <h2>Certificates</h2>
-    </div>
-    <div class="cert-grid reveal">
-      {% for cert in certificates %}
-      <div class="cert-card">
-        <span class="year">{{ cert.year }}</span>
-        <h3>{% icon 'award' size=16 %}{{ cert.title }}</h3>
-        <div class="issuer">{{ cert.issuer }}</div>
-        {% if cert.credential_url %}<div style="margin-top:8px;"><a href="{{ cert.credential_url }}" target="_blank" rel="noopener" style="color:var(--accent); font-size:13px; display:inline-flex; align-items:center; gap:6px;">{% icon 'link-out' size=13 %} View credential</a></div>{% endif %}
-      </div>
-      {% empty %}
-      <p style="color:var(--text-secondary)">Certificates will appear here once added in the admin panel.</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PROGRAMS ===================== -->
-<section id="programs">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Programmes &amp; participation</div>
-      <h2>Hackathons &amp; accelerators</h2>
-    </div>
-    <div class="programs-list reveal">
-      {% for program in programs %}
-      <div class="program-row">
-        <span>{{ program.name }}</span>
-        {% if program.role %}<span class="role">{{ program.role }}{% if program.year %} · {{ program.year }}{% endif %}</span>{% endif %}
-      </div>
-      {% empty %}
-      <p style="color:var(--text-secondary)">Programmes will appear here once added in the admin panel.</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ===================== STATS ===================== -->
-<section id="stats">
-  <div class="container">
-    <div class="stats-strip reveal">
-      {% for stat in statistics %}
+<section class="section" id="percurso" aria-labelledby="percurso-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="percurso-title">{% translate "Percurso" %}</h2>
+    </header>
+    <div class="journey">
       <div>
-        <div class="stat-value">{{ stat.value }}</div>
-        <div class="stat-label">{{ stat.label }}</div>
+        <h3 class="subhead subhead--first">{% translate "Experiência" %}</h3>
+        <ol class="timeline" role="list">
+          {% for item in experience %}
+          <li class="timeline__item">
+            <p class="timeline__period">{% period item.start item.end %}</p>
+            <div>
+              <h4 class="timeline__title">{{ item|t:'title' }}</h4>
+              <p class="timeline__org">{{ item.organisation }}{% if item.location %}, {{ item.location }}{% endif %}</p>
+              {% if item.description_pt %}<p class="timeline__text">{{ item|t:'description' }}</p>{% endif %}
+              {% with points=item|t:'points' %}{% if points %}
+              <ul class="timeline__points">{% for point in points %}<li>{{ point }}</li>{% endfor %}</ul>
+              {% endif %}{% endwith %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3 class="subhead subhead--first">{% translate "Formação" %}</h3>
+        {% for item in education %}
+        <div class="edu">
+          <p class="timeline__period">{% period item.start item.end %}</p>
+          <h4 class="timeline__title">{{ item|t:'title' }}</h4>
+          <p class="timeline__org">{{ item.organisation }}</p>
+          <p class="timeline__text">{{ item|t:'description' }}</p>
+        </div>
+        {% endfor %}
+
+        <h3 class="subhead">{% translate "Distinções e programas" %}</h3>
+        <ul class="awards" role="list">
+          {% for item in recognition %}
+          <li>
+            <span class="awards__year">{{ item.year }}</span>
+            <span class="awards__event">{{ item.event }}{% if item.project %} <span class="awards__project">{{ item.project }}</span>{% endif %}</span>
+            <span class="awards__result{% if item.kind == 'award' %} awards__result--win{% endif %}">{{ item|t:'result' }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+
+        {% if certificates %}
+        <h3 class="subhead">{% translate "Certificações" %}</h3>
+        <ul class="awards" role="list">
+          {% for item in certificates %}
+          <li>
+            <span class="awards__year">{{ item.year }}</span>
+            <span class="awards__event">{{ item|t:'result' }}</span>
+            <span class="awards__result">{{ item.event }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="competencias" aria-labelledby="competencias-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="competencias-title">{% translate "Competências" %}</h2>
+      <p>{% translate "O que uso no dia-a-dia, e, a cinzento, o que estou a aprofundar." %}</p>
+    </header>
+    <div class="skills">
+      {% for group in skill_groups %}
+      <div class="skills__group">
+        <h3>{{ group|t:'name' }}</h3>
+        <ul role="list">
+          {% for item in group.items %}<li>{{ item|loc }}</li>{% endfor %}
+          {% for item in group.learning %}<li class="is-learning"><span class="visually-hidden">{% translate "Em aprofundamento:" %} </span>{{ item|loc }}</li>{% endfor %}
+        </ul>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- ===================== CONTACT ===================== -->
-<section id="contact">
-  <div class="container">
-    <div class="reveal">
-      <div class="eyebrow">Get in touch</div>
-      <h2>Let's build something together</h2>
-      <p style="color:var(--text-secondary); max-width:46ch; margin-top:12px;">
-        Open to backend engineering roles, AI-focused projects and
-        collaborations. I usually reply within a day or two.
-      </p>
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:diano.budimboja@gmail.com">{% icon 'mail' size=16 %} diano.budimboja@gmail.com</a>
-        <a class="contact-link" href="https://linkedin.com/in/dianobudimboja" target="_blank" rel="noopener">{% icon 'link-out' size=16 %} linkedin.com/in/dianobudimboja</a>
-        <a class="contact-link" href="https://github.com/dianobudimboja" target="_blank" rel="noopener">{% icon 'code' size=16 %} github.com/dianobudimboja</a>
-        <span class="contact-link">{% icon 'map-pin' size=16 %} Luanda, Angola</span>
-      </div>
+<section class="section section--contact" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap contact">
+    <div class="contact__intro">
+      <h2 id="contacto-title">{% translate "Vamos conversar" %}</h2>
+      <p>{% translate "Procuro funções de desenvolvimento Full Stack ou Backend e estou aberto a colaborar em produtos com impacto em Angola. Respondo normalmente em 1 a 2 dias úteis." %}</p>
+      <a class="contact__email" href="mailto:{{ person.email }}">{{ person.email }}</a>
+      <ul class="contact__channels" role="list">
+        <li><a href="tel:{{ person.phone_href }}">{% icon 'phone' 16 %}{{ person.phone }}</a></li>
+        <li><a href="{{ person.linkedin }}" rel="me noopener" target="_blank">{% icon 'linkedin' 16 %}linkedin.com/in/dianobudimboja</a></li>
+        <li><a href="{{ person.github }}" rel="me noopener" target="_blank">{% icon 'github' 16 %}github.com/dianobudimboja</a></li>
+      </ul>
     </div>
 
-    <div class="reveal">
-      {% if messages %}
-        {% for message in messages %}
-          <div class="form-alert">{{ message }}</div>
-        {% endfor %}
-      {% endif %}
-      <form class="contact-form" method="post" action="{% url 'portfolio:home' %}#contact">
-        {% csrf_token %}
-        <div class="field honeypot-field">
-          {{ form.website }}
-        </div>
-        <div class="field">
-          <label for="{{ form.name.id_for_label }}">Name</label>
-          {{ form.name }}
-          {{ form.name.errors }}
-        </div>
-        <div class="field">
-          <label for="{{ form.email.id_for_label }}">Email</label>
-          {{ form.email }}
-          {{ form.email.errors }}
-        </div>
-        <div class="field">
-          <label for="{{ form.subject.id_for_label }}">Subject</label>
-          {{ form.subject }}
-        </div>
-        <div class="field">
-          <label for="{{ form.message.id_for_label }}">Message</label>
-          {{ form.message }}
-          {{ form.message.errors }}
-        </div>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;">Send message</button>
-      </form>
-    </div>
+    <form class="form" method="post" action="{% url 'portfolio:home' %}#contacto" novalidate>
+      {% csrf_token %}
+      {% if messages %}{% for message in messages %}<p class="form__notice form__notice--success" role="status">{{ message }}</p>{% endfor %}{% endif %}
+      {% if form.non_field_errors %}<p class="form__notice form__notice--error" role="alert">{{ form.non_field_errors.0 }}</p>{% endif %}
+      {% if form.issued.errors %}<p class="form__notice form__notice--error" role="alert">{{ form.issued.errors.0 }}</p>{% endif %}
+      {% if form.website.errors %}<p class="form__notice form__notice--error" role="alert">{{ form.website.errors.0 }}</p>{% endif %}
+      {{ form.issued }}
+      <div class="form__trap" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Website</label>{{ form.website }}</div>
+      {% for field in form.visible_fields %}{% if field.name != 'website' %}
+      <div class="field{% if field.errors %} field--error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<p class="field__error" id="{{ field.id_for_label }}-error">{{ field.errors.0 }}</p>{% endif %}
+      </div>
+      {% endif %}{% endfor %}
+      <button class="button button--primary form__submit" type="submit">{% translate "Enviar mensagem" %}</button>
+    </form>
   </div>
 </section>
-
 {% endblock %}

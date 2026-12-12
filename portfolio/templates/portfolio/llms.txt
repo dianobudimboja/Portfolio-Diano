@@ -1,0 +1,18 @@
+{% load portfolio_tags %}# {{ person.name }}
+
+> Software engineer based in Luanda, Angola. Builds Python/Django backends, React and React Native frontends, and products that apply AI to real problems. Founder of Cientificando. 3rd-year Computer Science student at IMETRO. Winner of the PMI Angola Hackathon 2026.
+
+- Website (Portuguese): {{ site_url }}/
+- Website (English): {{ site_url }}/en/
+- GitHub: {{ person.github }}
+- LinkedIn: {{ person.linkedin }}
+- Email: {{ person.email }}
+- Open to: Full Stack and Backend developer roles
+
+## Projects
+{% for p in projects %}
+- [{{ p.name }}]({{ site_url }}/en/projects/{{ p.slug }}/): {{ p.summary_en }} Status: {{ p.status }}. Stack: {% for tech in p.stack %}{% if tech.en %}{{ tech.en }}{% else %}{{ tech }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}.{% endfor %}
+
+## Experience
+{% for e in experience %}
+- {{ e.title_en }}, {{ e.organisation }}{% if e.start %} ({{ e.start }}–{% if e.end %}{{ e.end }}{% else %}present{% endif %}){% endif %}{% endfor %}

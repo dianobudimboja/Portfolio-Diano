@@ -12,7 +12,16 @@
     }
   ],
   "routes": [
-    { "src": "/static/(.*)", "dest": "/$1" },
+    {
+      "src": "/static/(.+\\.[0-9a-f]{12}\\.[a-z0-9]+)",
+      "headers": { "cache-control": "public, max-age=31536000, immutable" },
+      "dest": "/$1"
+    },
+    {
+      "src": "/static/(.*)",
+      "headers": { "cache-control": "public, max-age=3600" },
+      "dest": "/$1"
+    },
     { "src": "/(.*)", "dest": "api/index.py" }
   ]
 }

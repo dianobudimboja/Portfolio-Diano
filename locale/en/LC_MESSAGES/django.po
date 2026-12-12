@@ -1,0 +1,372 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: portfolio\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: portfolio/templates/portfolio/base.html:53
+#: portfolio/templates/portfolio/base.html:53
+msgid "Abrir menu"
+msgstr "Open menu"
+
+#: portfolio/templates/portfolio/project.html:48
+msgid "Abrir o site"
+msgstr "Visit the site"
+
+#: portfolio/models.py:39
+msgid "Académico"
+msgstr "Academic"
+
+#: portfolio/templates/portfolio/home.html:62
+msgid "Actualmente"
+msgstr "Currently"
+
+#: templates/500.html:8
+msgid "Algo falhou do nosso lado."
+msgstr "Something went wrong on our side."
+
+#: portfolio/templates/portfolio/base.html:49
+msgid "Alternar tema claro ou escuro"
+msgstr "Switch between light and dark theme"
+
+#: portfolio/templates/portfolio/project.html:57
+msgid "Ano"
+msgstr "Year"
+
+#: portfolio/models.py:141
+msgid "Assunto"
+msgstr "Subject"
+
+#: portfolio/forms.py:37
+msgid "Assunto (opcional)"
+msgstr "Subject (optional)"
+
+#: portfolio/models.py:36
+msgid "Beta fechado"
+msgstr "Closed beta"
+
+#: portfolio/models.py:121
+msgid "Certificação"
+msgstr "Certification"
+
+#: portfolio/templates/portfolio/cv.html:84
+#: portfolio/templates/portfolio/home.html:158
+msgid "Certificações"
+msgstr "Certifications"
+
+#: portfolio/templates/portfolio/home.html:61
+msgid "Ciência da Computação, 3.º ano — IMETRO"
+msgstr "Computer Science, 3rd year — IMETRO"
+
+#: portfolio/templates/portfolio/base.html:44
+#: portfolio/templates/portfolio/cv.html:53
+#: portfolio/templates/portfolio/home.html:177
+msgid "Competências"
+msgstr "Skills"
+
+#: portfolio/templates/portfolio/home.html:45
+msgid ""
+"Construo backends em Python e Django, interfaces em React e produtos que "
+"usam inteligência artificial para resolver problemas reais — da agricultura "
+"ao arrendamento."
+msgstr ""
+"I build Python and Django backends, React interfaces and products that use "
+"artificial intelligence to solve real problems — from agriculture to "
+"housing."
+
+#: portfolio/templates/portfolio/base.html:45
+msgid "Contacto"
+msgstr "Contact"
+
+#: portfolio/templates/portfolio/base.html:70
+msgid "Código deste site"
+msgstr "Source code"
+
+#: portfolio/templates/portfolio/base.html:52
+#: portfolio/templates/portfolio/home.html:49
+msgid "Descarregar CV"
+msgstr "Download CV"
+
+#: portfolio/templates/portfolio/home.html:46
+msgid "Disponível para funções Full Stack e Backend"
+msgstr "Available for Full Stack and Backend roles"
+
+#: portfolio/templates/portfolio/home.html:64
+#: portfolio/templates/portfolio/project.html:60
+msgid "Distinção"
+msgstr "Recognition"
+
+#: portfolio/templates/portfolio/cv.html:90
+#: portfolio/templates/portfolio/home.html:146
+msgid "Distinções e programas"
+msgstr "Awards and programmes"
+
+#: portfolio/templates/portfolio/home.html:186
+msgid "Em aprofundamento:"
+msgstr "Currently deepening:"
+
+#: portfolio/models.py:37
+msgid "Em desenvolvimento"
+msgstr "In development"
+
+#: portfolio/models.py:35
+msgid "Em produção"
+msgstr "In production"
+
+#: portfolio/forms.py:36 portfolio/models.py:140
+msgid "Email"
+msgstr "Email"
+
+#: portfolio/templates/portfolio/base.html:7
+#: portfolio/templates/portfolio/base.html:17
+#: portfolio/templates/portfolio/base.html:23
+#: portfolio/templates/portfolio/home.html:16
+msgid "Engenheiro de Software"
+msgstr "Software Engineer"
+
+#: portfolio/templates/portfolio/home.html:43
+msgid "Engenheiro de software em Luanda, Angola"
+msgstr "Software engineer in Luanda, Angola"
+
+#: portfolio/templates/portfolio/base.html:8
+#: portfolio/templates/portfolio/base.html:18
+#: portfolio/templates/portfolio/home.html:17
+msgid ""
+"Engenheiro de software em Luanda, Angola. Construo backends em Python e "
+"Django, interfaces em React e produtos que usam inteligência artificial."
+msgstr ""
+"Software engineer in Luanda, Angola. I build Python and Django backends, "
+"React interfaces and products that use artificial intelligence."
+
+#: diano_portfolio/settings.py:143
+msgid "English"
+msgstr "English"
+
+#: portfolio/templates/portfolio/home.html:222
+msgid "Enviar mensagem"
+msgstr "Send message"
+
+#: templates/500.html:3
+msgid "Erro no servidor"
+msgstr "Server error"
+
+#: portfolio/forms.py:63
+msgid "Escreva pelo menos 10 caracteres."
+msgstr "Write at least 10 characters."
+
+#: templates/404.html:8
+msgid "Esta página não existe."
+msgstr "This page does not exist."
+
+#: portfolio/templates/portfolio/project.html:56
+msgid "Estado"
+msgstr "Status"
+
+#: portfolio/templates/portfolio/cv.html:58
+#: portfolio/templates/portfolio/home.html:118 portfolio/models.py:80
+msgid "Experiência"
+msgstr "Experience"
+
+#: portfolio/templates/portfolio/base.html:53
+msgid "Fechar menu"
+msgstr "Close menu"
+
+#: portfolio/templates/portfolio/cv.html:77
+#: portfolio/templates/portfolio/home.html:61
+#: portfolio/templates/portfolio/home.html:136 portfolio/models.py:81
+msgid "Formação"
+msgstr "Education"
+
+#: portfolio/templates/portfolio/home.html:62
+msgid "Fundador e engenheiro de software na Cientificando"
+msgstr "Founder and software engineer at Cientificando"
+
+#: portfolio/templates/portfolio/home.html:95
+msgid "Hackathons, protótipos e projectos académicos"
+msgstr "Hackathons, prototypes and academic projects"
+
+#: portfolio/templates/portfolio/base.html:40
+msgid "Início"
+msgstr "Home"
+
+#: portfolio/templates/portfolio/base.html:66
+msgid "Luanda, Angola."
+msgstr "Luanda, Angola."
+
+#: portfolio/forms.py:38 portfolio/models.py:142
+msgid "Mensagem"
+msgstr "Message"
+
+#: portfolio/views.py:58
+msgid "Mensagem enviada. Respondo normalmente em 1 a 2 dias úteis."
+msgstr "Message sent. I usually reply within 1 to 2 working days."
+
+#: portfolio/templates/portfolio/base.html:41
+msgid "Navegação principal"
+msgstr "Main navigation"
+
+#: portfolio/forms.py:35 portfolio/models.py:139
+msgid "Nome"
+msgstr "Name"
+
+#: portfolio/forms.py:48 portfolio/forms.py:57
+msgid "Não foi possível enviar a mensagem."
+msgstr "The message could not be sent."
+
+#: templates/404.html:9
+msgid ""
+"O endereço pode ter mudado ou estar incompleto. Os projectos e contactos "
+"estão na página inicial."
+msgstr ""
+"The address may have changed or be incomplete. Projects and contact details "
+"are on the home page."
+
+#: templates/500.html:9
+msgid ""
+"O erro foi registado. Tente de novo dentro de instantes ou escreva "
+"directamente para"
+msgstr "The error has been logged. Try again in a moment or write directly to"
+
+#: portfolio/forms.py:55
+msgid "O formulário expirou. Recarregue a página e tente de novo."
+msgstr "The form has expired. Reload the page and try again."
+
+#: portfolio/templates/portfolio/project.html:66
+msgid "O problema"
+msgstr "The problem"
+
+#: portfolio/templates/portfolio/project.html:70
+msgid "O que construí"
+msgstr "What I built"
+
+#: portfolio/templates/portfolio/home.html:178
+msgid "O que uso no dia-a-dia, e, a cinzento, o que estou a aprofundar."
+msgstr "What I use day to day and, in grey, what I am currently deepening."
+
+#: portfolio/templates/portfolio/project.html:59
+msgid "Organização"
+msgstr "Organisation"
+
+#: portfolio/admin.py:8
+msgid "Painel"
+msgstr "Dashboard"
+
+#: portfolio/templates/portfolio/project.html:58
+msgid "Papel"
+msgstr "Role"
+
+#: portfolio/templates/portfolio/base.html:43
+#: portfolio/templates/portfolio/home.html:114
+msgid "Percurso"
+msgstr "Journey"
+
+#: portfolio/templates/portfolio/project.html:74
+msgid "Pontos técnicos"
+msgstr "Technical highlights"
+
+#: diano_portfolio/settings.py:143
+msgid "Português"
+msgstr "Portuguese"
+
+#: portfolio/templates/portfolio/home.html:198
+msgid ""
+"Procuro funções de desenvolvimento Full Stack ou Backend e estou aberto a "
+"colaborar em produtos com impacto em Angola. Respondo normalmente em 1 a 2 "
+"dias úteis."
+msgstr ""
+"I am looking for Full Stack or Backend developer roles and I am open to "
+"collaborating on products with impact in Angola. I usually reply within 1 to"
+" 2 working days."
+
+#: portfolio/templates/portfolio/home.html:73
+msgid ""
+"Produtos que concebi e construo, com o estado real de cada um. Abra um "
+"projecto para ver o problema, a solução e as decisões técnicas."
+msgstr ""
+"Products I have designed and build, each with its real status. Open a "
+"project to see the problem, the solution and the technical decisions."
+
+#: portfolio/models.py:120
+msgid "Programa"
+msgstr "Programme"
+
+#: portfolio/templates/portfolio/project.html:82
+msgid "Projecto seguinte"
+msgstr "Next project"
+
+#: portfolio/templates/portfolio/base.html:42
+#: portfolio/templates/portfolio/cv.html:66
+#: portfolio/templates/portfolio/home.html:72
+#: portfolio/templates/portfolio/project.html:28
+msgid "Projectos"
+msgstr "Projects"
+
+#: portfolio/models.py:38
+msgid "Protótipo"
+msgstr "Prototype"
+
+#: portfolio/models.py:119
+msgid "Prémio"
+msgstr "Award"
+
+#: templates/404.html:3
+msgid "Página não encontrada"
+msgstr "Page not found"
+
+#: portfolio/views.py:52
+msgid ""
+"Recebemos demasiadas mensagens deste endereço. Tente de novo dentro de uma "
+"hora."
+msgstr "Too many messages were sent from this address. Try again in an hour."
+
+#: portfolio/templates/portfolio/home.html:55
+msgid "Retrato de Diano C. Budimbo Já"
+msgstr "Portrait of Diano C. Budimbo Já"
+
+#: portfolio/templates/portfolio/base.html:36
+msgid "Saltar para o conteúdo"
+msgstr "Skip to content"
+
+#: portfolio/templates/portfolio/home.html:63
+msgid "Stack principal"
+msgstr "Main stack"
+
+#: portfolio/templates/portfolio/project.html:40
+msgid "Todos os projectos"
+msgstr "All projects"
+
+#: portfolio/templates/portfolio/home.html:197
+msgid "Vamos conversar"
+msgstr "Let's talk"
+
+#: portfolio/templates/portfolio/home.html:64
+msgid "Vencedor do PMI Angola Hackathon 2026"
+msgstr "Winner of the PMI Angola Hackathon 2026"
+
+#: portfolio/templates/portfolio/project.html:49
+msgid "Ver código"
+msgstr "View code"
+
+#: portfolio/templates/portfolio/home.html:48
+msgid "Ver projectos"
+msgstr "View projects"
+
+#: templates/404.html:10 templates/500.html:10
+msgid "Voltar ao início"
+msgstr "Back to home"
+
+#: portfolio/models.py:149
+msgid "mensagem de contacto"
+msgstr "contact message"
+
+#: portfolio/models.py:150
+msgid "mensagens de contacto"
+msgstr "contact messages"
+
+#: portfolio/urls.py:10
+msgid "projectos/<slug:slug>/"
+msgstr "projects/<slug:slug>/"

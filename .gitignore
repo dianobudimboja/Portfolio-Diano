@@ -1,10 +1,25 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Django
 db.sqlite3
 staticfiles/
 media/*
 !media/.gitkeep
+
+# Environment
 .env
-venv/
-env/
+.env.*
+!.env.example
+
+# Tooling
+.vercel/
 .DS_Store
+.vscode/
+.idea/

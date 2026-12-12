@@ -1,117 +1,118 @@
-# Diano C. Budimbo Já — Portfolio (Django)
+# Diano C. Budimbo Já — Portefólio
 
-A backend-powered portfolio site, built in Django rather than static HTML,
-so it doubles as proof of backend skill: it has a real database, an admin
-panel to manage content, a working contact form, and production-grade SEO.
+[![CI](https://github.com/dianobudimboja/Portfolio-Diano/actions/workflows/ci.yml/badge.svg)](https://github.com/dianobudimboja/Portfolio-Diano/actions/workflows/ci.yml)
 
-Design: near-black canvas (`#020617`), navy surfaces, one accent blue
-(`#3B82F6`), Inter + JetBrains Mono. No stock gradients or decorative
-animation — the intent is "this person builds professional software",
-not "this is a student's portfolio."
+**[dianobudimboja.vercel.app](https://dianobudimboja.vercel.app)** · [English](https://dianobudimboja.vercel.app/en/)
 
-## 1. Local setup
+Portefólio pessoal de engenheiro de software, construído em Django como um
+produto real: bilingue (PT/EN), conteúdo versionado como código, base de dados
+PostgreSQL, formulário de contacto protegido contra abuso, testes
+automatizados e CI.
+
+## Stack
+
+| Camada        | Tecnologia                                                        |
+| ------------- | ----------------------------------------------------------------- |
+| Backend       | Python 3.12, Django 5.2                                           |
+| Base de dados | PostgreSQL (Neon) em produção, SQLite local e em previews          |
+| Frontend      | Templates Django, CSS e JavaScript sem framework nem build          |
+| Tipografia    | IBM Plex Sans variável, alojada no próprio site                    |
+| Infra         | Vercel (função Python + ficheiros estáticos), WhiteNoise            |
+| Qualidade     | Pytest, Ruff, GitHub Actions                                       |
+
+## Arquitectura
+
+```
+content/portfolio.yaml ──sync_content──▶ PostgreSQL ──▶ Django views ──▶ HTML (PT | EN)
+                                              ▲
+                     formulário de contacto ──┘   (única escrita feita por visitantes)
+```
+
+**Conteúdo como código.** Projectos, experiência, competências e distinções
+vivem em [`content/portfolio.yaml`](content/portfolio.yaml), com cada texto em
+português e inglês. Em cada deploy de produção, `manage.py sync_content`
+valida o ficheiro e espelha-o na base de dados. O histórico do Git é o
+histórico do conteúdo, e o painel de gestão mostra o conteúdo apenas em
+leitura para evitar duas fontes de verdade.
+
+**Bilingue.** Português sem prefixo (`/`, `/projectos/lusona/`), inglês em
+`/en/` com URLs traduzidos (`/en/projects/lusona/`). Os textos da interface
+estão em `locale/en/LC_MESSAGES/django.po`.
+
+**Previews isolados.** Os deploys de preview nunca escrevem na base de dados
+de produção: arrancam uma base SQLite temporária a partir do YAML
+(`api/index.py`). Só o deploy de produção aplica migrações e sincroniza
+conteúdo (`build_files.sh`).
+
+**Segurança.** Content-Security-Policy sem `unsafe-inline` (o único script
+inline é permitido por hash), HSTS, cookies seguros, painel de gestão fora de
+`/admin/`, e no formulário de contacto: honeypot, carimbo temporal assinado
+contra submissões automáticas e limite de mensagens por IP.
+
+**SEO.** Dados estruturados JSON-LD (Person, WebSite, CreativeWork,
+BreadcrumbList), `hreflang`, sitemap bilingue, Open Graph por idioma e
+[`/llms.txt`](https://dianobudimboja.vercel.app/llms.txt) para assistentes de IA.
+
+## Desenvolvimento local
 
 ```bash
-cd diano_portfolio
-python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env
 
 python manage.py migrate
-python manage.py loaddata portfolio/fixtures/seed_data.json   # loads your CV content
-python manage.py createsuperuser                              # your admin login
+python manage.py sync_content
+python manage.py createsuperuser      # painel em /gestao/
 python manage.py runserver
 ```
 
-Visit `http://127.0.0.1:8000/` for the site and `http://127.0.0.1:8000/admin/`
-to manage content (projects, skills, certificates, timeline, programmes,
-stats, and incoming contact messages) without touching code.
+## Tarefas comuns
 
-## 2. Add your real photo, CV and links
+| Tarefa                         | Comando                                                         |
+| ------------------------------ | --------------------------------------------------------------- |
+| Actualizar conteúdo            | editar `content/portfolio.yaml`, depois `python manage.py sync_content` |
+| Validar conteúdo               | `python manage.py sync_content --check`                         |
+| Actualizar traduções da UI     | `python scripts/i18n.py` e preencher o `.po`                    |
+| Regenerar o CV (PT e EN)       | `python scripts/build_cv.py` (requer Playwright)                 |
+| Testes e lint                  | `pytest && ruff check . && ruff format --check .`               |
 
-- Profile photo: replace `static/portfolio/images/profile.jpg` (your uploaded
-  photo is already in place).
-- CV download: replace `static/portfolio/files/Diano_Budimbo_Ja_CV.pdf`
-  with your latest CV export whenever you update it (your uploaded CV is
-  already in place as a placeholder).
-- GitHub/LinkedIn links are hardcoded in `portfolio/templates/portfolio/home.html`
-  and `base.html` — update them there if the URLs ever change.
+O CV em PDF é gerado a partir do mesmo YAML do site, por isso nunca fica
+desactualizado em relação ao portefólio.
 
-## 3. Before deploying
+## Deploy
 
-In `diano_portfolio/settings.py`:
-- Set a real `DJANGO_SECRET_KEY` environment variable (never reuse the dev one).
-- Set `DJANGO_DEBUG=False`.
-- Set `DJANGO_ALLOWED_HOSTS` to your real domain(s).
-- Set `SITE_URL` to your real domain, e.g. `https://www.dianobudimboja.com`
-  (this feeds the sitemap, canonical tags, Open Graph and JSON-LD — critical
-  for SEO, see below).
-- Configure real SMTP env vars (`EMAIL_HOST`, `EMAIL_HOST_USER`,
-  `EMAIL_HOST_PASSWORD`) so the contact form emails you instead of just
-  printing to the console. Until then, submissions are still saved in the
-  database and visible in `/admin/`.
+Cada push para `main` publica em produção na Vercel. Variáveis de ambiente:
 
-Then:
-```bash
-python manage.py collectstatic
-gunicorn diano_portfolio.wsgi:application
-```
-Any host that runs Python works: Railway, Render, Fly.io, a VPS with
-Gunicorn + Nginx, or PythonAnywhere. Whitenoise is already wired up to serve
-static files without a separate CDN.
+| Variável              | Obrigatória | Descrição                                            |
+| --------------------- | ----------- | ---------------------------------------------------- |
+| `DJANGO_SECRET_KEY`   | sim         | chave secreta do Django                              |
+| `DATABASE_URL`        | sim         | ligação PostgreSQL (criada pela integração Neon)     |
+| `SITE_URL`            | sim         | URL canónico, ex.: `https://dianobudimboja.vercel.app` |
+| `DJANGO_DEBUG`        | não         | `False` por omissão                                  |
+| `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DJANGO_EMAIL_BACKEND` | não | notificações por email das mensagens de contacto |
 
-## 4. Why this ranks in Google/AI search (the SEO you asked about)
+As mensagens de contacto ficam sempre guardadas na base de dados e visíveis em
+`/gestao/`; o email é um extra opcional.
 
-You don't need to hand anyone a link for this to matter — these are the
-things that actually decide whether Google, Bing, or an AI answer engine
-surfaces your name:
-
-- **Structured data (JSON-LD)** in `base.html`: a `Person` schema with your
-  name, role, location, email, and links to GitHub/LinkedIn, plus a
-  `WebSite` schema. This is what lets Google build a knowledge panel and
-  what AI crawlers (ChatGPT search, Perplexity, Google AI Overviews) parse
-  most reliably — it's a direct, unambiguous statement of who you are.
-- **Unique, keyword-honest title & meta description** per page (currently
-  just the homepage, but the pattern extends if you add more views) —
-  set in `portfolio/views.py`.
-- **`sitemap.xml`** (auto-generated by Django at `/sitemap.xml`) and
-  **`robots.txt`** (`/robots.txt`) pointing crawlers to it.
-- **Semantic HTML** — one `<h1>` (your name), `<h2>` per section, real
-  `<nav>`/`<main>`/`<footer>`, `alt` text on your photo — all of which
-  search engines weight more than div soup.
-- **Open Graph + Twitter card tags** so LinkedIn/X/WhatsApp previews look
-  intentional when your CV or a recruiter shares the link.
-- **Fast, lightweight pages** (no heavy JS framework, no external image
-  CDNs) — page speed is a ranking factor.
-
-What you should do once it's live (can't be automated from here):
-1. Submit the site to **Google Search Console** and **Bing Webmaster
-   Tools** — this is what actually gets you indexed quickly rather than
-   waiting for organic crawling.
-2. Keep your name consistent everywhere (GitHub bio, LinkedIn headline,
-   this site) — matching entities across sources is what strengthens a
-   knowledge panel / AI citation.
-3. Once you're deployed, update `SITE_URL` in settings — the sitemap,
-   canonical links and JSON-LD all key off it, so getting it wrong quietly
-   breaks all of the above.
-
-## 5. Project structure
+## Estrutura
 
 ```
-diano_portfolio/
-  diano_portfolio/       # project settings, urls, wsgi/asgi
-  portfolio/              # the app: models, views, admin, templates
-    models.py             # Skill, Project, Certificate, TimelineEvent, Program, Statistic, ContactMessage
-    admin.py               # everything editable from /admin/
-    views.py               # single-page view + contact form handling
-    sitemaps.py            # feeds /sitemap.xml
-    fixtures/seed_data.json  # your CV content, pre-loaded
-    templates/portfolio/   # base.html (SEO head) + home.html (all sections)
-  static/portfolio/         # css/style.css, js/main.js, images/, files/(CV)
+api/index.py                 entrada WSGI da Vercel (+ arranque dos previews)
+content/portfolio.yaml       todo o conteúdo do site, PT e EN
+diano_portfolio/             settings e URLs do projecto
+portfolio/
+  content.py                 validação e sincronização do YAML
+  models.py                  Project, Experience, SkillGroup, Recognition, ContactMessage
+  views.py, forms.py         páginas e formulário de contacto
+  middleware.py              CSP e Permissions-Policy
+  templates/portfolio/       base, home, project, cv, llms.txt
+locale/en/                   traduções da interface
+static/portfolio/            CSS, JS, fontes, imagens, CVs
+scripts/                     i18n.py, build_cv.py
+tests/                       testes de conteúdo, páginas, SEO, segurança e contacto
 ```
 
-## 6. Editing content day-to-day
+## Licença
 
-Everything in the "Projects", "Skills", "Certificates", "Journey" and
-"Programmes" sections is a database row, editable at `/admin/` — no
-redeploy needed for content changes, only for design/code changes.
+Código sob licença [MIT](LICENSE). Textos, fotografia e CV © Diano C. Budimbo Já.
