@@ -4,6 +4,17 @@ version = "2.0.0"
 description = "Portfolio of Diano C. Budimbo Já — Django, bilingual (PT/EN), content as code."
 requires-python = ">=3.12"
 license = { text = "MIT" }
+# Vercel installs runtime dependencies from this list; keep it equal to requirements.txt
+# (tests/test_packaging.py enforces it).
+dependencies = [
+    "Django>=5.2,<5.3",
+    "whitenoise>=6.6,<7",
+    "dj-database-url>=2.1,<4",
+    "python-dotenv>=1.0,<2",
+    "psycopg2-binary>=2.9,<3",
+    "PyYAML>=6.0,<7",
+    "gunicorn>=22,<24",
+]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "diano_portfolio.settings"
