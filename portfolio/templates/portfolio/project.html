@@ -1,0 +1,88 @@
+{% extends "portfolio/base.html" %}
+{% load static i18n portfolio_tags %}
+
+{% block title %}{{ project.name }} — {{ project|t:'domain' }} | {{ person.name }}{% endblock %}
+{% block description %}{{ project|t:'summary' }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ project.name }} — {{ person.name }}{% endblock %}
+{% block og_description %}{{ project|t:'summary' }}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "name": "{{ project.name|escapejs }}",
+      "description": "{{ project|t:'summary'|escapejs }}",
+      "url": "{{ canonical_url }}",
+      "dateCreated": "{{ project.year|slice:':4' }}",
+      "creator": {"@type": "Person", "name": "{{ person.name }}", "url": "{{ site_url }}/"},
+      "keywords": "{% for tech in project.stack %}{{ tech|loc|escapejs }}{% if not forloop.last %}, {% endif %}{% endfor %}"{% if project.live_url %},
+      "sameAs": "{{ project.live_url }}"{% endif %}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "{% translate "Projectos" %}", "item": "{{ site_url }}{% url 'portfolio:home' %}"},
+        {"@type": "ListItem", "position": 2, "name": "{{ project.name|escapejs }}", "item": "{{ canonical_url }}"}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article class="case">
+  <div class="wrap">
+    <a class="back-link" href="{% url 'portfolio:home' %}#projectos">{% icon 'arrow-left' 16 %}{% translate "Todos os projectos" %}</a>
+
+    <header class="case__head">
+      <p class="case__domain">{{ project|t:'domain' }}</p>
+      <h1 class="case__title">{{ project.name }}</h1>
+      <p class="case__lead">{{ project|t:'summary' }}</p>
+      {% if project.live_url or project.repo_url %}
+      <div class="case__links">
+        {% if project.live_url %}<a class="button button--primary" href="{{ project.live_url }}" target="_blank" rel="noopener">{% translate "Abrir o site" %}{% icon 'arrow-up-right' 16 %}</a>{% endif %}
+        {% if project.repo_url %}<a class="button" href="{{ project.repo_url }}" target="_blank" rel="noopener">{% icon 'github' 16 %}{% translate "Ver código" %}</a>{% endif %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="case__body">
+      <dl class="case__meta">
+        <div><dt>{% translate "Estado" %}</dt><dd><span class="status status--{{ project.status }}">{{ project.get_status_display }}</span></dd></div>
+        <div><dt>{% translate "Ano" %}</dt><dd>{{ project.year }}</dd></div>
+        {% if project.role_pt %}<div><dt>{% translate "Papel" %}</dt><dd>{{ project|t:'role' }}</dd></div>{% endif %}
+        {% if project.organisation %}<div><dt>{% translate "Organização" %}</dt><dd>{{ project.organisation }}</dd></div>{% endif %}
+        {% if project.recognition_pt %}<div><dt>{% translate "Distinção" %}</dt><dd>{{ project|t:'recognition' }}</dd></div>{% endif %}
+        <div><dt>Stack</dt><dd><ul class="tags" role="list">{% for tech in project.stack %}<li>{{ tech|loc }}</li>{% endfor %}</ul></dd></div>
+      </dl>
+
+      <div class="prose">
+        {% if project.problem_pt %}
+        <h2>{% translate "O problema" %}</h2>
+        <p>{{ project|t:'problem' }}</p>
+        {% endif %}
+        {% if project.solution_pt %}
+        <h2>{% translate "O que construí" %}</h2>
+        <p>{{ project|t:'solution' }}</p>
+        {% endif %}
+        {% with highlights=project|t:'highlights' %}{% if highlights %}
+        <h2>{% translate "Pontos técnicos" %}</h2>
+        <ul>{% for item in highlights %}<li>{{ item }}</li>{% endfor %}</ul>
+        {% endif %}{% endwith %}
+      </div>
+    </div>
+
+    {% if next_project %}
+    <a class="next-case" href="{{ next_project.get_absolute_url }}">
+      <span class="next-case__label">{% translate "Projecto seguinte" %}</span>
+      <span class="next-case__name">{{ next_project.name }}{% icon 'arrow-right' 22 %}</span>
+    </a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

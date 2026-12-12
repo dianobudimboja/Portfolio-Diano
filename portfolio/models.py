@@ -1,145 +1,153 @@
+"""Domain models.
+
+Portfolio content (projects, experience, skills, recognition) is authored in
+``content/portfolio.yaml`` and synchronised into the database on every
+production deploy by ``manage.py sync_content``. The YAML file is the single
+source of truth; the database is a query-friendly projection of it.
+
+Contact messages are the only user-generated data and are never touched by
+the sync.
+
+Every human-readable field exists in Portuguese (``*_pt``) and English
+(``*_en``); :class:`Localized` resolves the active language at render time.
+"""
+
 from django.db import models
 from django.urls import reverse
-from django.utils.text import slugify
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
 
 
-class SkillCategory(models.TextChoices):
-    LANGUAGE = 'language', 'Programming Language'
-    BACKEND = 'backend', 'Backend'
-    DATABASE = 'database', 'Database'
-    ENGINEERING = 'engineering', 'Software Engineering'
-    AI = 'ai', 'Artificial Intelligence'
-    TOOL = 'tool', 'Tool'
+class Localized(models.Model):
+    """Adds ``obj.t('field')`` — the field in the active language, falling back to Portuguese."""
+
+    class Meta:
+        abstract = True
+
+    def t(self, field: str):
+        lang = (get_language() or "pt")[:2]
+        value = getattr(self, f"{field}_{lang}", None)
+        return value if value else getattr(self, f"{field}_pt")
 
 
-class Skill(models.Model):
-    """A single technical skill, grouped by category and rated for display."""
+class Project(Localized):
+    class Status(models.TextChoices):
+        PRODUCTION = "production", _("Em produção")
+        BETA = "beta", _("Beta fechado")
+        DEVELOPMENT = "development", _("Em desenvolvimento")
+        PROTOTYPE = "prototype", _("Protótipo")
+        ACADEMIC = "academic", _("Académico")
+
+    slug = models.SlugField(max_length=80, unique=True)
     name = models.CharField(max_length=80)
-    category = models.CharField(max_length=20, choices=SkillCategory.choices)
-    proficiency = models.PositiveSmallIntegerField(
-        default=4, help_text='1 (learning) to 5 (expert) — shown as a subtle indicator, not a bar.'
-    )
-    icon = models.CharField(
-        max_length=30, blank=True,
-        help_text='Optional icon key (unused by default — the category header icon is used instead).'
-    )
-    order = models.PositiveIntegerField(default=0)
+    order = models.PositiveSmallIntegerField(default=0)
+    featured = models.BooleanField(default=True)
+    status = models.CharField(max_length=20, choices=Status.choices)
+    year = models.CharField(max_length=20, help_text="e.g. 2026 or 2024–2026")
+    organisation = models.CharField(max_length=80, blank=True)
 
-    class Meta:
-        ordering = ['category', 'order', 'name']
+    domain_pt = models.CharField(max_length=80)
+    domain_en = models.CharField(max_length=80, blank=True)
+    summary_pt = models.CharField(max_length=240)
+    summary_en = models.CharField(max_length=240, blank=True)
+    problem_pt = models.TextField(blank=True)
+    problem_en = models.TextField(blank=True)
+    solution_pt = models.TextField(blank=True)
+    solution_en = models.TextField(blank=True)
+    role_pt = models.CharField(max_length=200, blank=True)
+    role_en = models.CharField(max_length=200, blank=True)
+    highlights_pt = models.JSONField(default=list, blank=True)
+    highlights_en = models.JSONField(default=list, blank=True)
+    recognition_pt = models.CharField(max_length=160, blank=True)
+    recognition_en = models.CharField(max_length=160, blank=True)
 
-    def __str__(self):
-        return self.name
-
-
-class Project(models.Model):
-    """A featured project shown in the Projects section."""
-    title = models.CharField(max_length=120)
-    slug = models.SlugField(max_length=140, unique=True, blank=True)
-    tagline = models.CharField(max_length=200, help_text='Short one-line description shown under the title.')
-    description = models.TextField(help_text='Full description, shown on hover/expand or a future project page.')
-    technologies = models.CharField(max_length=300, help_text='Comma-separated, e.g. "Python, Django, REST API, SQLite"')
-    icon = models.CharField(
-        max_length=30, blank=True,
-        help_text=(
-            'Icon key shown on the project card, e.g. "leaf", "activity", '
-            '"wallet", "flask", "layers", "cpu", "database". '
-            'See portfolio/templatetags/portfolio_icons.py for the full list.'
-        )
-    )
-    github_url = models.URLField(blank=True)
+    stack = models.JSONField(default=list, blank=True)
     live_url = models.URLField(blank=True)
-    image = models.ImageField(upload_to='projects/', blank=True, null=True)
-    is_featured = models.BooleanField(default=True)
-    order = models.PositiveIntegerField(default=0)
-    created_at = models.DateTimeField(auto_now_add=True)
+    repo_url = models.URLField(blank=True)
 
     class Meta:
-        ordering = ['order', '-created_at']
+        ordering = ["order", "name"]
 
-    def __str__(self):
-        return self.title
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title)
-        super().save(*args, **kwargs)
-
-    def get_absolute_url(self):
-        return reverse('portfolio:project_detail', kwargs={'slug': self.slug})
-
-    @property
-    def tech_list(self):
-        return [t.strip() for t in self.technologies.split(',') if t.strip()]
-
-
-class Certificate(models.Model):
-    """A certificate or badge earned."""
-    title = models.CharField(max_length=150)
-    issuer = models.CharField(max_length=120)
-    year = models.PositiveIntegerField()
-    credential_url = models.URLField(blank=True)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['-year', 'order']
-
-    def __str__(self):
-        return f'{self.title} — {self.issuer} ({self.year})'
-
-
-class TimelineEvent(models.Model):
-    """A single milestone shown in the vertical career timeline."""
-    year = models.CharField(max_length=20, help_text='e.g. "2023" or "2025 — Q2"')
-    title = models.CharField(max_length=150)
-    description = models.CharField(max_length=250, blank=True)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        return f'{self.year}: {self.title}'
-
-
-class Program(models.Model):
-    """A hackathon, accelerator, or programme participated in."""
-    name = models.CharField(max_length=150)
-    role = models.CharField(max_length=150, blank=True, help_text='e.g. "Winner", "Participant"')
-    year = models.PositiveIntegerField(blank=True, null=True)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', '-year']
-
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
+    def get_absolute_url(self) -> str:
+        return reverse("portfolio:project", kwargs={"slug": self.slug})
 
-class Statistic(models.Model):
-    """A number shown in the stats strip, e.g. '4+ Main Projects'."""
-    value = models.CharField(max_length=20, help_text='e.g. "4+", "100%"')
-    label = models.CharField(max_length=80, help_text='e.g. "Main Projects"')
-    order = models.PositiveIntegerField(default=0)
+
+class Experience(Localized):
+    class Kind(models.TextChoices):
+        WORK = "work", _("Experiência")
+        EDUCATION = "education", _("Formação")
+
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    order = models.PositiveSmallIntegerField(default=0)
+    organisation = models.CharField(max_length=120)
+    location = models.CharField(max_length=120, blank=True)
+    start = models.CharField(max_length=20, blank=True)
+    end = models.CharField(max_length=20, blank=True, help_text="Empty means ongoing.")
+    title_pt = models.CharField(max_length=160)
+    title_en = models.CharField(max_length=160, blank=True)
+    description_pt = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
+    points_pt = models.JSONField(default=list, blank=True)
+    points_en = models.JSONField(default=list, blank=True)
 
     class Meta:
-        ordering = ['order']
+        ordering = ["order"]
 
-    def __str__(self):
-        return f'{self.value} {self.label}'
+    def __str__(self) -> str:
+        return f"{self.title_pt} — {self.organisation}"
+
+
+class SkillGroup(Localized):
+    order = models.PositiveSmallIntegerField(default=0)
+    name_pt = models.CharField(max_length=80)
+    name_en = models.CharField(max_length=80, blank=True)
+    items = models.JSONField(default=list, help_text="Tools used in day-to-day work.")
+    learning = models.JSONField(default=list, blank=True, help_text="Tools currently being deepened.")
+
+    class Meta:
+        ordering = ["order"]
+
+    def __str__(self) -> str:
+        return self.name_pt
+
+
+class Recognition(Localized):
+    class Kind(models.TextChoices):
+        AWARD = "award", _("Prémio")
+        PROGRAMME = "programme", _("Programa")
+        CERTIFICATE = "certificate", _("Certificação")
+
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    order = models.PositiveSmallIntegerField(default=0)
+    year = models.CharField(max_length=10, blank=True)
+    event = models.CharField(max_length=120)
+    result_pt = models.CharField(max_length=120)
+    result_en = models.CharField(max_length=120, blank=True)
+    project = models.CharField(max_length=80, blank=True)
+
+    class Meta:
+        ordering = ["order"]
+
+    def __str__(self) -> str:
+        return f"{self.event} — {self.result_pt}"
 
 
 class ContactMessage(models.Model):
-    """Messages submitted through the contact form."""
-    name = models.CharField(max_length=120)
-    email = models.EmailField()
-    subject = models.CharField(max_length=200, blank=True)
-    message = models.TextField()
+    name = models.CharField(_("Nome"), max_length=120)
+    email = models.EmailField(_("Email"))
+    subject = models.CharField(_("Assunto"), max_length=200, blank=True)
+    message = models.TextField(_("Mensagem"), max_length=5000)
+    language = models.CharField(max_length=5, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     is_read = models.BooleanField(default=False)
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
+        verbose_name = _("mensagem de contacto")
+        verbose_name_plural = _("mensagens de contacto")
 
-    def __str__(self):
-        return f'{self.name} <{self.email}> — {self.created_at:%Y-%m-%d}'
+    def __str__(self) -> str:
+        return f"{self.name} <{self.email}> — {self.created_at:%Y-%m-%d}"

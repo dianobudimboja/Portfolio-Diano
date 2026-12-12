@@ -1,0 +1,13 @@
+{% extends "portfolio/base.html" %}
+{% load i18n portfolio_tags %}
+{% block title %}{% translate "Página não encontrada" %} — {{ person.name }}{% endblock %}
+{% block content %}
+<section class="error-page">
+  <div class="wrap">
+    <p class="error-page__code">404</p>
+    <h1>{% translate "Esta página não existe." %}</h1>
+    <p>{% translate "O endereço pode ter mudado ou estar incompleto. Os projectos e contactos estão na página inicial." %}</p>
+    <a class="button button--primary" href="{% url 'portfolio:home' %}">{% icon 'arrow-left' 16 %}{% translate "Voltar ao início" %}</a>
+  </div>
+</section>
+{% endblock %}

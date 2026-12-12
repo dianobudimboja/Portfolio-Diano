@@ -1,0 +1,30 @@
+[project]
+name = "portfolio"
+version = "2.0.0"
+description = "Portfolio of Diano C. Budimbo Já — Django, bilingual (PT/EN), content as code."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "diano_portfolio.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:No directory at:UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["portfolio/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF012"]  # en dashes are intentional typography
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S106"]
+"scripts/*" = ["E402"]
+"portfolio/templatetags/portfolio_tags.py" = ["E501"]  # SVG path data
+
+[tool.ruff.format]
+quote-style = "double"

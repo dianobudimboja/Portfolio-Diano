@@ -1,0 +1,627 @@
+# Portfolio content — single source of truth.
+#
+# Edit this file and push: every production deploy runs
+# `python manage.py sync_content`, which mirrors it into the database.
+# Each text field has a Portuguese (_pt) and English (_en) version.
+#
+# Project status values: production | beta | development | prototype | academic
+# Leave repo_url empty for private repositories: a link that returns 404
+# to a recruiter does more harm than no link.
+
+projects:
+  - slug: cientificando
+    name: Plataforma Cientificando
+    featured: true
+    status: production
+    year: "2026"
+    organisation: Cientificando
+    domain_pt: Plataforma institucional
+    domain_en: Institutional platform
+    summary_pt: Site oficial e plataforma de gestão de conteúdos da Cientificando, com API em Django REST Framework e frontend em React.
+    summary_en: Official website and content management platform for Cientificando, with a Django REST Framework API and a React frontend.
+    problem_pt: >-
+      A Cientificando precisava de deixar de ser apenas uma página estática e
+      passar a ter uma presença institucional gerida pela própria equipa:
+      projectos, equipa, notícias e contactos actualizados sem mexer em código.
+    problem_en: >-
+      Cientificando needed to move beyond a static page to an institutional
+      presence the team manages itself: projects, team, news and contacts kept
+      up to date without touching code.
+    solution_pt: >-
+      Separei o sistema em duas partes: uma API em Django REST Framework, com
+      painel de gestão próprio, e um frontend em React que consome a API. O
+      site foi primeiro HTML estático, depois Flask, e chegou à terceira versão
+      com esta arquitectura, alojada em planos gratuitos (Render, Neon e
+      Vercel) para manter o custo operacional em zero.
+    solution_en: >-
+      I split the system in two: a Django REST Framework API with its own
+      management panel, and a React frontend that consumes it. The site started
+      as static HTML, moved to Flask, and reached its third version with this
+      architecture, hosted on free tiers (Render, Neon and Vercel) to keep
+      running costs at zero.
+    role_pt: Arquitectura, backend, frontend e deploy
+    role_en: Architecture, backend, frontend and deployment
+    highlights_pt:
+      - API REST em Django REST Framework com painel de gestão de conteúdos
+      - Frontend React desacoplado, alojado na Vercel
+      - Base de dados PostgreSQL gerida (Neon) e backend no Render
+      - Identidade visual aplicada a partir do manual de marca oficial
+    highlights_en:
+      - REST API in Django REST Framework with a content management panel
+      - Decoupled React frontend hosted on Vercel
+      - Managed PostgreSQL (Neon) with the backend on Render
+      - Visual identity applied from the official brand manual
+    stack: [Python, Django, Django REST Framework, React, PostgreSQL, Render, Vercel]
+    live_url: https://cientificando.vercel.app
+    repo_url: ""
+
+  - slug: lusona
+    name: Lusona
+    featured: true
+    status: beta
+    year: "2025–2026"
+    organisation: ""
+    domain_pt: Imobiliário
+    domain_en: Real estate
+    summary_pt: Marketplace de arrendamento directo entre senhorio e inquilino em Luanda, com app móvel e verificação de anúncios.
+    summary_en: Direct landlord-to-tenant rental marketplace for Luanda, with a mobile app and listing verification.
+    problem_pt: >-
+      Arrendar casa em Luanda passa quase sempre por intermediários informais,
+      comissões opacas e anúncios falsos. Senhorios e inquilinos não têm um
+      canal directo e fiável.
+    problem_en: >-
+      Renting a home in Luanda usually goes through informal middlemen, opaque
+      fees and fake listings. Landlords and tenants lack a direct, trustworthy
+      channel.
+    solution_pt: >-
+      Construí um backend Django organizado em oito módulos de domínio, com
+      autenticação JWT, um sistema heurístico que pontua anúncios suspeitos e
+      geração de contratos em PDF. A app é feita em React Native com Expo e a
+      versão web em React. O projecto migrou de Flask para Django e de Flutter
+      para React Native à medida que os requisitos ficaram claros. Está em beta
+      fechado, com verificação de telemóvel feita por moderadores.
+    solution_en: >-
+      I built a Django backend organised into eight domain modules, with JWT
+      authentication, a heuristic system that scores suspicious listings and
+      PDF contract generation. The app is built with React Native and Expo,
+      and the web version with React. The project moved from Flask to Django
+      and from Flutter to React Native as requirements became clear. It is in
+      closed beta, with phone verification handled by moderators.
+    role_pt: Produto, arquitectura, backend e app móvel
+    role_en: Product, architecture, backend and mobile app
+    highlights_pt:
+      - Oito módulos de domínio num monólito modular Django
+      - Pontuação heurística de anúncios suspeitos
+      - Contratos de arrendamento gerados em PDF
+      - App React Native/Expo integrada com a API por JWT
+    highlights_en:
+      - Eight domain modules in a modular Django monolith
+      - Heuristic scoring of suspicious listings
+      - Rental contracts generated as PDF
+      - React Native/Expo app integrated with the API through JWT
+    stack: [Python, Django, Django REST Framework, JWT, React Native, Expo, React, Supabase]
+    live_url: ""
+    repo_url: ""
+
+  - slug: agrointel
+    name: AgroIntel AI
+    featured: true
+    status: development
+    year: "2026"
+    organisation: Cientificando
+    domain_pt: Agricultura
+    domain_en: Agriculture
+    summary_pt: Plataforma agrícola com diagnóstico de doenças por imagem, assistente, dados de clima e mercado e um marketplace entre produtores e compradores.
+    summary_en: Agriculture platform with image-based disease diagnosis, an assistant, climate and market data, and a marketplace between producers and buyers.
+    problem_pt: >-
+      Pequenos e médios produtores em Angola decidem sem informação: perdem
+      colheitas para doenças que não identificam a tempo e vendem sem saber a
+      quem nem a que preço.
+    problem_en: >-
+      Small and medium farmers in Angola make decisions without information:
+      they lose crops to diseases they cannot identify in time and sell
+      without knowing to whom or at what price.
+    solution_pt: >-
+      Uma plataforma Django com três tipos de conta (agricultor, empresa
+      compradora, fornecedor de insumos), diagnóstico de doenças a partir de
+      fotografias com IA, assistente agrícola, módulos de clima e mercado,
+      marketplace com produtos, insumos e pedidos de compra, e mensagens
+      internas entre comprador e vendedor. O projecto foi seleccionado para o
+      programa LISPA JumpStart e está a ser reconstruído para produção.
+    solution_en: >-
+      A Django platform with three account types (farmer, buying company,
+      input supplier), AI diagnosis of crop diseases from photos, a farming
+      assistant, climate and market modules, a marketplace for produce, inputs
+      and purchase requests, and internal messaging between buyers and
+      sellers. The project was selected for the LISPA JumpStart programme and
+      is being rebuilt for production.
+    role_pt: Fundador, arquitectura e backend
+    role_en: Founder, architecture and backend
+    highlights_pt:
+      - Diagnóstico de doenças de plantas a partir de fotografias
+      - Três perfis de conta com permissões distintas
+      - Marketplace com produtos, insumos e pedidos de compra
+      - Equipa fundadora multidisciplinar de seis pessoas
+    highlights_en:
+      - Plant disease diagnosis from photos
+      - Three account profiles with distinct permissions
+      - Marketplace for produce, inputs and purchase requests
+      - Multidisciplinary founding team of six
+    recognition_pt: Seleccionado para o LISPA JumpStart
+    recognition_en: Selected for LISPA JumpStart
+    stack: [Python, Django, PostgreSQL, {pt: Visão computacional, en: Computer vision}, LLMs]
+    live_url: ""
+    repo_url: ""
+
+  - slug: nexa
+    name: NEXA
+    featured: true
+    status: development
+    year: "2026"
+    organisation: Cientificando
+    domain_pt: Inteligência artificial
+    domain_en: Artificial intelligence
+    summary_pt: Plataforma para organizações usarem agentes de IA, bases de conhecimento e workflows nos seus processos.
+    summary_en: Platform that lets organisations use AI agents, knowledge bases and workflows in their own processes.
+    problem_pt: >-
+      As organizações querem usar IA mas acabam com um chatbot genérico que não
+      conhece os seus documentos nem se liga aos seus processos.
+    problem_en: >-
+      Organisations want to use AI but end up with a generic chatbot that does
+      not know their documents or connect to their processes.
+    solution_pt: >-
+      A NEXA é desenhada como um monólito modular em Django e Django REST
+      Framework, com componentes separados para agentes, conhecimento e
+      workflows. Cada organização liga as suas fontes de informação e define
+      fluxos de trabalho em que os agentes actuam. O MVP está em
+      desenvolvimento desde Agosto de 2026.
+    solution_en: >-
+      NEXA is designed as a modular monolith in Django and Django REST
+      Framework, with separate components for agents, knowledge and
+      workflows. Each organisation connects its information sources and
+      defines workflows in which agents act. The MVP has been in development
+      since August 2026.
+    role_pt: Arquitectura e desenvolvimento
+    role_en: Architecture and development
+    highlights_pt:
+      - Arquitectura de monólito modular com fronteiras de domínio claras
+      - Componentes de agentes, conhecimento e workflows
+      - Integração de LLMs por API
+    highlights_en:
+      - Modular monolith architecture with clear domain boundaries
+      - Agent, knowledge and workflow components
+      - LLM integration through APIs
+    stack: [Python, Django, Django REST Framework, PostgreSQL, LLMs]
+    live_url: ""
+    repo_url: ""
+
+  - slug: orvian
+    name: Orvian
+    featured: true
+    status: development
+    year: "2026"
+    organisation: ""
+    domain_pt: Gestão empresarial
+    domain_en: Business software
+    summary_pt: Espaço de trabalho unificado para empresas — tarefas, comunicação, CRM e um módulo de ERP e facturação — com integração a ERPs externos.
+    summary_en: Unified business workspace — tasks, communication, CRM and an ERP and invoicing module — that also integrates with external ERPs.
+    problem_pt: >-
+      Pequenas e médias empresas usam uma ferramenta para tarefas, outra para
+      clientes, outra para facturação e o WhatsApp para o resto. A informação
+      fica espalhada e ninguém tem a visão completa.
+    problem_en: >-
+      Small and medium businesses use one tool for tasks, another for
+      customers, another for invoicing and WhatsApp for everything else.
+      Information is scattered and nobody has the full picture.
+    solution_pt: >-
+      Fiz a engenharia reversa de plataformas como o Bitrix24, o Primavera e o
+      NEGOMIL para definir um produto que junta colaboração, CRM e gestão num
+      único espaço. O Orvian ERP é um módulo do produto, e a plataforma também
+      se integra com ERPs que a empresa já use. Comecei pela documentação
+      completa (PRD, arquitectura e API) e pela identidade visual antes do
+      código.
+    solution_en: >-
+      I reverse-engineered platforms such as Bitrix24, Primavera and NEGOMIL
+      to define a product that brings collaboration, CRM and management into
+      a single workspace. Orvian ERP is a module of the product, and the
+      platform also integrates with ERPs a company already uses. I started
+      with complete documentation (PRD, architecture and API) and the visual
+      identity before writing code.
+    role_pt: Produto, documentação técnica e arquitectura
+    role_en: Product, technical documentation and architecture
+    highlights_pt:
+      - PRD, arquitectura e especificação de API escritas antes do código
+      - Módulo de ERP e facturação próprio
+      - Integração com ERPs externos para empresas que não queiram migrar
+    highlights_en:
+      - PRD, architecture and API specification written before code
+      - Native ERP and invoicing module
+      - Integration with external ERPs for companies that do not want to migrate
+    stack: [Python, Django, Django REST Framework, React, PostgreSQL]
+    live_url: ""
+    repo_url: ""
+
+  - slug: solvo
+    name: Solvo
+    featured: true
+    status: development
+    year: "2026"
+    organisation: ""
+    domain_pt: Serviços
+    domain_en: Services marketplace
+    summary_pt: Plataforma para encontrar e contratar prestadores de serviços — pessoas ou empresas — e publicar o que se precisa.
+    summary_en: Platform to find and hire service providers — individuals or companies — and post what you need.
+    problem_pt: >-
+      Encontrar alguém de confiança para um trabalho, de uma reparação a um
+      serviço de beleza ao domicílio, depende de contactos pessoais e leva
+      tempo. Para quem presta serviços, faltam canais para encontrar clientes.
+    problem_en: >-
+      Finding someone trustworthy for a job, from a repair to an at-home
+      beauty service, depends on personal contacts and takes time. Service
+      providers lack channels to find customers.
+    solution_pt: >-
+      Um backend com API e uma app Expo em que o cliente procura por categoria
+      ou publica a sua necessidade, e o prestador recebe oportunidades. O MVP
+      começa pelas categorias mais procuradas, como beleza e reparações.
+    solution_en: >-
+      A backend API and an Expo app where customers search by category or
+      post what they need, and providers receive opportunities. The MVP starts
+      with the most requested categories, such as beauty and repairs.
+    role_pt: Produto, arquitectura e desenvolvimento
+    role_en: Product, architecture and development
+    highlights_pt:
+      - Procura por categoria e publicação de necessidades
+      - Perfis para prestadores individuais e empresas
+      - App móvel em Expo ligada a uma API própria
+    highlights_en:
+      - Category search and posted requests
+      - Profiles for individual providers and companies
+      - Expo mobile app backed by its own API
+    stack: [Python, Django, Django REST Framework, React Native, Expo]
+    live_url: ""
+    repo_url: ""
+
+  - slug: saudelink
+    name: SaúdeLink
+    featured: false
+    status: prototype
+    year: "2026"
+    organisation: ""
+    domain_pt: Saúde
+    domain_en: Health
+    summary_pt: Aplicação móvel que aproxima os cidadãos dos serviços de saúde, criada em equipa num hackathon.
+    summary_en: Mobile app that brings citizens closer to health services, built as a team at a hackathon.
+    problem_pt: >-
+      O desafio do hackathon pedia uma solução digital para aproximar os
+      cidadãos dos serviços de saúde.
+    problem_en: >-
+      The hackathon challenge asked for a digital solution that brings
+      citizens closer to health services.
+    solution_pt: >-
+      Desenvolvi a aplicação móvel em React Native com Expo e Expo Router:
+      navegação, autenticação e integração com o Supabase, usando componentes
+      reutilizáveis e hooks.
+    solution_en: >-
+      I built the mobile app with React Native, Expo and Expo Router:
+      navigation, authentication and Supabase integration, using reusable
+      components and hooks.
+    role_pt: Desenvolvimento da app móvel
+    role_en: Mobile app development
+    highlights_pt:
+      - Navegação com Expo Router
+      - Autenticação e dados no Supabase
+    highlights_en:
+      - Navigation with Expo Router
+      - Authentication and data on Supabase
+    recognition_pt: 2.º lugar no LISPA Hack 2026
+    recognition_en: 2nd place at LISPA Hack 2026
+    stack: [TypeScript, React Native, Expo, Supabase]
+    live_url: ""
+    repo_url: ""
+
+  - slug: imbono
+    name: IMBONO
+    featured: false
+    status: prototype
+    year: "2026"
+    organisation: ""
+    domain_pt: Inclusão financeira
+    domain_en: Financial inclusion
+    summary_pt: Assistente de gestão de negócio para micro-empreendedores, pensado para quem nunca usou software de gestão.
+    summary_en: Business management assistant for micro-entrepreneurs, designed for people who have never used business software.
+    problem_pt: >-
+      Micro-empreendedores gerem vendas, stock e clientes de memória ou em
+      cadernos, sem dados para decidir nem histórico para aceder a crédito.
+    problem_en: >-
+      Micro-entrepreneurs manage sales, stock and customers from memory or in
+      notebooks, without data to decide or a record to access credit.
+    solution_pt: >-
+      Concebi a solução e defini os módulos de gestão, vendas, marketing e
+      apoio à decisão, desenhados para quem nunca usou software de gestão.
+    solution_en: >-
+      I designed the solution and defined its management, sales, marketing
+      and decision-support modules, built for people who have never used
+      business software.
+    role_pt: Concepção da solução e definição de módulos
+    role_en: Solution design and module definition
+    highlights_pt:
+      - Módulos de gestão, vendas, marketing e apoio à decisão
+    highlights_en:
+      - Management, sales, marketing and decision-support modules
+    recognition_pt: Vencedor do PMI Angola Hackathon 2026
+    recognition_en: Winner of the PMI Angola Hackathon 2026
+    stack: [Python, Django]
+    live_url: ""
+    repo_url: ""
+
+  - slug: taskforge
+    name: TaskForge API
+    featured: false
+    status: academic
+    year: "2026"
+    organisation: ""
+    domain_pt: API de referência
+    domain_en: Reference API
+    summary_pt: API REST de gestão de tarefas com autenticação JWT, controlo de acesso por papéis e testes automatizados.
+    summary_en: Task management REST API with JWT authentication, role-based access control and automated tests.
+    problem_pt: >-
+      Um projecto pequeno e completo para demonstrar práticas de backend de
+      produção, do modelo de dados ao deploy.
+    problem_en: >-
+      A small, complete project to demonstrate production backend practices,
+      from data model to deployment.
+    solution_pt: >-
+      API em Flask e SQLAlchemy com autenticação JWT, papéis e permissões, 18
+      testes com Pytest, contentor Docker e configuração de deploy no Render.
+    solution_en: >-
+      A Flask and SQLAlchemy API with JWT authentication, roles and
+      permissions, 18 Pytest tests, a Docker container and Render deployment
+      configuration.
+    role_pt: Desenvolvimento completo
+    role_en: End-to-end development
+    highlights_pt:
+      - Autenticação JWT e RBAC
+      - 18 testes automatizados com Pytest
+      - Docker e configuração de deploy
+    highlights_en:
+      - JWT authentication and RBAC
+      - 18 automated tests with Pytest
+      - Docker and deployment configuration
+    stack: [Python, Flask, SQLAlchemy, JWT, Pytest, Docker]
+    live_url: ""
+    repo_url: ""
+
+  - slug: conta-certa
+    name: Conta Certa
+    featured: false
+    status: prototype
+    year: "2025"
+    organisation: Cientificando
+    domain_pt: Finanças
+    domain_en: Finance
+    summary_pt: Gestão financeira simples para pequenos comerciantes informais, levada ao programa Acelera Angola.
+    summary_en: Simple financial management for small informal traders, taken to the Acelera Angola programme.
+    problem_pt: >-
+      Pequenos comerciantes misturam o dinheiro do negócio com o pessoal e não
+      sabem se estão a ganhar ou a perder.
+    problem_en: >-
+      Small traders mix business and personal money and do not know whether
+      they are making or losing money.
+    solution_pt: >-
+      Uma aplicação Flask com registo de transacções, separação entre finanças
+      pessoais e do negócio, cálculos automáticos, resumos semanais e mensais e
+      recomendações práticas.
+    solution_en: >-
+      A Flask application with transaction records, separation of personal
+      and business finances, automatic calculations, weekly and monthly
+      summaries and practical recommendations.
+    role_pt: Requisitos, modelação e backend
+    role_en: Requirements, modelling and backend
+    highlights_pt:
+      - Separação entre finanças pessoais e do negócio
+      - Resumos semanais e mensais automáticos
+    highlights_en:
+      - Separation of personal and business finances
+      - Automatic weekly and monthly summaries
+    stack: [Python, Flask, SQLAlchemy, SQLite]
+    live_url: ""
+    repo_url: ""
+
+  - slug: medintel
+    name: MedIntel
+    featured: false
+    status: prototype
+    year: "2026"
+    organisation: Cientificando
+    domain_pt: Saúde
+    domain_en: Health
+    summary_pt: Protótipo de apoio à decisão clínica com análise de imagens médicas por IA, apresentado na ANGOTIC 2026.
+    summary_en: Clinical decision-support prototype with AI medical image analysis, presented at ANGOTIC 2026.
+    problem_pt: >-
+      Em muitas unidades de saúde há poucos especialistas para o volume de
+      exames que precisam de leitura.
+    problem_en: >-
+      Many health facilities have few specialists for the volume of exams
+      that need reading.
+    solution_pt: >-
+      Backend em Flask e SQLAlchemy integrado com a API de visão do Claude
+      para analisar imagens médicas e apoiar — não substituir — a decisão do
+      profissional de saúde.
+    solution_en: >-
+      A Flask and SQLAlchemy backend integrated with Claude's vision API to
+      analyse medical images and support — not replace — the clinician's
+      decision.
+    role_pt: Arquitectura e backend
+    role_en: Architecture and backend
+    highlights_pt:
+      - Integração com a API de visão do Claude
+    highlights_en:
+      - Integration with Claude's vision API
+    stack: [Python, Flask, SQLAlchemy, Claude API]
+    live_url: ""
+    repo_url: ""
+
+  - slug: sab
+    name: SAB
+    featured: false
+    status: academic
+    year: "2026"
+    organisation: IMETRO
+    domain_pt: Estruturas de dados
+    domain_en: Data structures
+    summary_pt: Sistema de atendimento bancário que aplica filas, pilhas, listas ligadas e árvores binárias de pesquisa numa aplicação web.
+    summary_en: Bank service system that applies queues, stacks, linked lists and binary search trees in a web application.
+    problem_pt: >-
+      Projecto da cadeira de Algoritmos e Estruturas de Dados: mostrar cada
+      estrutura a resolver um problema real, não num exercício isolado.
+    problem_en: >-
+      Algorithms and Data Structures course project: show each structure
+      solving a real problem rather than an isolated exercise.
+    solution_pt: >-
+      Aplicação Flask em MVC em que a fila gere o atendimento, a pilha o
+      histórico de operações, a lista ligada os clientes e a árvore binária a
+      pesquisa de contas, acompanhada de relatório académico.
+    solution_en: >-
+      An MVC Flask application where a queue manages service order, a stack
+      the operations history, a linked list the customers and a binary search
+      tree account lookup, with an accompanying academic report.
+    role_pt: Desenvolvimento e relatório
+    role_en: Development and report
+    highlights_pt:
+      - Fila, pilha, lista ligada e árvore binária implementadas de raiz
+    highlights_en:
+      - Queue, stack, linked list and binary search tree implemented from scratch
+    stack: [Python, Flask]
+    live_url: ""
+    repo_url: ""
+
+experience:
+  - kind: work
+    organisation: Cientificando
+    location: Luanda
+    start: "2022"
+    end: ""
+    title_pt: Fundador e Engenheiro de Software
+    title_en: Founder and Software Engineer
+    description_pt: Organização tecnológica angolana de engenharia de software, IA e comunicação científica, nascida do canal de divulgação científica @cientificando17.
+    description_en: Angolan technology organisation working in software engineering, AI and science communication, born from the @cientificando17 science channel.
+    points_pt:
+      - Lidero o desenvolvimento técnico dos produtos, do levantamento de requisitos à arquitectura, implementação e deploy.
+      - Desenvolvi as três versões da plataforma institucional, hoje com API em Django REST Framework e frontend em React.
+      - Coordeno uma equipa multidisciplinar e apresento os projectos a júris, instituições e programas de aceleração.
+    points_en:
+      - I lead technical development of the products, from requirements to architecture, implementation and deployment.
+      - I built all three versions of the institutional platform, now a Django REST Framework API with a React frontend.
+      - I coordinate a multidisciplinary team and present the projects to juries, institutions and accelerator programmes.
+
+  - kind: work
+    organisation: MuxindaSoft
+    location: Dundo, Lunda Norte
+    start: "2022-07"
+    end: "2024-08"
+    title_pt: Desenvolvedor Web (freelance)
+    title_en: Web Developer (freelance)
+    description_pt: Empresa de comércio geral e prestação de serviços.
+    description_en: General trading and services company.
+    points_pt:
+      - Desenvolvi aplicações e soluções web para clientes, em regime presencial.
+      - Traduzi necessidades de clientes em soluções funcionais, do levantamento de requisitos à entrega.
+    points_en:
+      - I built web applications and solutions for clients, on site.
+      - I turned client needs into working solutions, from requirements gathering to delivery.
+
+  - kind: work
+    organisation: Happy Angola
+    location: Luanda
+    start: ""
+    end: ""
+    title_pt: Instrutor de Programação
+    title_en: Programming Instructor
+    description_pt: Ensino de programação e pensamento computacional a crianças e jovens.
+    description_en: Teaching programming and computational thinking to children and teenagers.
+    points_pt:
+      - Ensino Scratch, Python, Construct 3, Thunkable, Code.org e introdução a Machine Learning em sessões práticas.
+    points_en:
+      - I teach Scratch, Python, Construct 3, Thunkable, Code.org and an introduction to machine learning in hands-on sessions.
+
+  - kind: education
+    organisation: Instituto Superior Politécnico Metropolitano de Angola (IMETRO)
+    location: Luanda
+    start: "2024"
+    end: ""
+    title_pt: Licenciatura em Ciência da Computação — 3.º ano
+    title_en: BSc in Computer Science — 3rd year
+    description_pt: Engenharia e análise de software, algoritmos e estruturas de dados, bases de dados, data warehousing e data mining.
+    description_en: Software engineering and analysis, algorithms and data structures, databases, data warehousing and data mining.
+    points_pt: []
+    points_en: []
+
+skills:
+  - name_pt: Backend
+    name_en: Backend
+    items: [Python, Django, Django REST Framework, Flask, SQLAlchemy, {pt: APIs REST, en: REST APIs}, {pt: JWT e RBAC, en: JWT and RBAC}]
+    learning: []
+  - name_pt: Frontend e mobile
+    name_en: Frontend and mobile
+    items: [JavaScript, TypeScript, React, React Native, Expo, {pt: HTML e CSS, en: HTML and CSS}]
+    learning: [Flutter]
+  - name_pt: Dados
+    name_en: Data
+    items: [PostgreSQL, SQLite, MySQL, Supabase, SQL]
+    learning: [Data warehousing]
+  - name_pt: Engenharia
+    name_en: Engineering
+    items: [{pt: Arquitectura em camadas, en: Layered architecture}, {pt: Monólito modular, en: Modular monolith}, SOLID, UML, {pt: Engenharia de requisitos, en: Requirements engineering}, Git, GitHub, Pytest]
+    learning: [Docker, GitHub Actions, CI/CD]
+  - name_pt: Inteligência artificial
+    name_en: Artificial intelligence
+    items: [{pt: Integração de LLMs por API, en: LLM integration via API}, {pt: Análise de imagem com IA, en: AI image analysis}, {pt: Engenharia de prompts, en: Prompt engineering}]
+    learning: [{pt: Arquitectura de agentes, en: Agent architecture}]
+  - name_pt: Outras linguagens
+    name_en: Other languages
+    items: [C, Java, Dart]
+    learning: []
+
+recognition:
+  - kind: award
+    year: "2026"
+    event: PMI Angola Hackathon
+    result_pt: Vencedor
+    result_en: Winner
+    project: IMBONO
+  - kind: award
+    year: "2026"
+    event: LISPA Hack
+    result_pt: 2.º lugar
+    result_en: 2nd place
+    project: SaúdeLink
+  - kind: programme
+    year: "2026"
+    event: LISPA JumpStart
+    result_pt: Seleccionado
+    result_en: Selected
+    project: AgroIntel AI
+  - kind: programme
+    year: "2026"
+    event: ANGOTIC
+    result_pt: Expositor
+    result_en: Exhibitor
+    project: MedIntel
+  - kind: programme
+    year: "2025"
+    event: Acelera Angola — Orange Corners
+    result_pt: Participante
+    result_en: Participant
+    project: Conta Certa
+  - kind: certificate
+    year: "2023"
+    event: Alura
+    result_pt: Desenvolvimento Frontend — HTML, CSS e JavaScript
+    result_en: Frontend Development — HTML, CSS and JavaScript
+    project: ""
+  - kind: certificate
+    year: "2023"
+    event: Alura
+    result_pt: Desenvolvimento Backend com JavaScript
+    result_en: Backend Development with JavaScript
+    project: ""
