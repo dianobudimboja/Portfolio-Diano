@@ -43,7 +43,10 @@
       <p class="hero__role">{% translate "Engenheiro de software em Luanda, Angola" %}</p>
       <h1 class="hero__name" id="hero-title">Diano C.<br>Budimbo Já</h1>
       <p class="hero__lead">{% translate "Construo backends em Python e Django, interfaces em React e produtos que usam inteligência artificial para resolver problemas reais — da agricultura ao arrendamento." %}</p>
-      <p class="availability"><span class="availability__dot" aria-hidden="true"></span>{% translate "Disponível para funções Full Stack e Backend" %}</p>
+      <div class="status-line">
+        <p class="availability"><span class="availability__dot" aria-hidden="true"></span>{% translate "Disponível para funções Full Stack e Backend" %}</p>
+        <p class="localtime">{% icon 'clock' 15 %}<span><time data-clock datetime="{% now 'c' %}">{% now "H:i" %}</time> {% translate "em Luanda" %}</span></p>
+      </div>
       <div class="hero__actions">
         <a class="button button--primary" href="#projectos">{% translate "Ver projectos" %}</a>
         <a class="button" href="{% static cv_static_path %}" download>{% icon 'download' 16 %}{% translate "Descarregar CV" %}</a>
@@ -58,10 +61,10 @@
   </div>
   <div class="wrap">
     <dl class="facts">
-      <div><dt>{% translate "Formação" %}</dt><dd>{% translate "Ciência da Computação, 3.º ano — IMETRO" %}</dd></div>
-      <div><dt>{% translate "Actualmente" %}</dt><dd>{% translate "Fundador e engenheiro de software na Cientificando" %}</dd></div>
-      <div><dt>{% translate "Stack principal" %}</dt><dd>Python, Django, React, PostgreSQL</dd></div>
-      <div><dt>{% translate "Distinção" %}</dt><dd>{% translate "Vencedor do PMI Angola Hackathon 2026" %}</dd></div>
+      <div><dt>{% icon 'graduation-cap' 16 %}{% translate "Formação" %}</dt><dd>{% translate "Ciência da Computação, 3.º ano — IMETRO" %}</dd></div>
+      <div><dt>{% icon 'briefcase' 16 %}{% translate "Actualmente" %}</dt><dd>{% translate "Fundador e engenheiro de software na Cientificando" %}</dd></div>
+      <div><dt>{% icon 'layers' 16 %}{% translate "Stack principal" %}</dt><dd>Python, Django, React, PostgreSQL</dd></div>
+      <div><dt>{% icon 'trophy' 16 %}{% translate "Distinção" %}</dt><dd>{% translate "Vencedor do PMI Angola Hackathon 2026" %}</dd></div>
     </dl>
   </div>
 </section>
@@ -73,13 +76,22 @@
       <p>{% translate "Produtos que concebi e construo, com o estado real de cada um. Abra um projecto para ver o problema, a solução e as decisões técnicas." %}</p>
     </header>
 
+    <div class="filters" role="group" aria-label="{% translate "Filtrar projectos por estado" %}" data-filters hidden>
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">{% translate "Todos" %} <span class="filter__count">{{ projects|length }}</span></button>
+      {% for status, label, count in status_filters %}<button type="button" class="filter" aria-pressed="false" data-filter="{{ status }}"><span class="status-dot status--{{ status }}" aria-hidden="true"></span>{{ label }} <span class="filter__count">{{ count }}</span></button>{% endfor %}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
     <ol class="registry" role="list">
       {% for project in projects %}
-      <li class="registry__row">
+      <li class="registry__row" data-status="{{ project.status }}">
         <a class="registry__link" href="{{ project.get_absolute_url }}">
           <span class="registry__main">
-            <span class="registry__name">{{ project.name }}</span>
-            <span class="registry__summary">{{ project|t:'summary' }}</span>
+            <span class="icon-tile">{% icon project.icon 20 %}</span>
+            <span class="registry__text">
+              <span class="registry__name">{{ project.name }}</span>
+              <span class="registry__summary">{{ project|t:'summary' }}</span>
+            </span>
           </span>
           <span class="registry__domain">{{ project|t:'domain' }}</span>
           <span class="registry__stack">{% for tech in project.stack|slice:":4" %}<span>{{ tech|loc }}</span>{% endfor %}</span>
@@ -97,7 +109,7 @@
       {% for project in other_projects %}
       <li>
         <a href="{{ project.get_absolute_url }}">
-          <span class="compact-list__name">{{ project.name }}</span>
+          <span class="compact-list__name">{% icon project.icon 16 %}{{ project.name }}</span>
           <span class="compact-list__text">{{ project|t:'summary' }}</span>
           <span class="compact-list__meta">{% if project.recognition_pt %}<strong>{{ project|t:'recognition' }}</strong>{% else %}{{ project.get_status_display }}{% endif %}</span>
         </a>
@@ -115,7 +127,7 @@
     </header>
     <div class="journey">
       <div>
-        <h3 class="subhead subhead--first">{% translate "Experiência" %}</h3>
+        <h3 class="subhead subhead--first">{% icon 'briefcase' 16 %}{% translate "Experiência" %}</h3>
         <ol class="timeline" role="list">
           {% for item in experience %}
           <li class="timeline__item">
@@ -133,7 +145,7 @@
         </ol>
       </div>
       <div>
-        <h3 class="subhead subhead--first">{% translate "Formação" %}</h3>
+        <h3 class="subhead subhead--first">{% icon 'graduation-cap' 16 %}{% translate "Formação" %}</h3>
         {% for item in education %}
         <div class="edu">
           <p class="timeline__period">{% period item.start item.end %}</p>
@@ -143,19 +155,19 @@
         </div>
         {% endfor %}
 
-        <h3 class="subhead">{% translate "Distinções e programas" %}</h3>
+        <h3 class="subhead">{% icon 'trophy' 16 %}{% translate "Distinções e programas" %}</h3>
         <ul class="awards" role="list">
           {% for item in recognition %}
           <li>
             <span class="awards__year">{{ item.year }}</span>
-            <span class="awards__event">{{ item.event }}{% if item.project %} <span class="awards__project">{{ item.project }}</span>{% endif %}</span>
+            <span class="awards__event"><span class="awards__icon">{% icon item.icon 15 %}</span>{{ item.event }}{% if item.project %} <span class="awards__project">{{ item.project }}</span>{% endif %}</span>
             <span class="awards__result{% if item.kind == 'award' %} awards__result--win{% endif %}">{{ item|t:'result' }}</span>
           </li>
           {% endfor %}
         </ul>
 
         {% if certificates %}
-        <h3 class="subhead">{% translate "Certificações" %}</h3>
+        <h3 class="subhead">{% icon 'badge-check' 16 %}{% translate "Certificações" %}</h3>
         <ul class="awards" role="list">
           {% for item in certificates %}
           <li>
@@ -180,7 +192,7 @@
     <div class="skills">
       {% for group in skill_groups %}
       <div class="skills__group">
-        <h3>{{ group|t:'name' }}</h3>
+        <h3><span class="icon-tile icon-tile--small">{% icon group.icon 16 %}</span>{{ group|t:'name' }}</h3>
         <ul role="list">
           {% for item in group.items %}<li>{{ item|loc }}</li>{% endfor %}
           {% for item in group.learning %}<li class="is-learning"><span class="visually-hidden">{% translate "Em aprofundamento:" %} </span>{{ item|loc }}</li>{% endfor %}
@@ -196,11 +208,18 @@
     <div class="contact__intro">
       <h2 id="contacto-title">{% translate "Vamos conversar" %}</h2>
       <p>{% translate "Procuro funções de desenvolvimento Full Stack ou Backend e estou aberto a colaborar em produtos com impacto em Angola. Respondo normalmente em 1 a 2 dias úteis." %}</p>
-      <a class="contact__email" href="mailto:{{ person.email }}">{{ person.email }}</a>
+      <div class="contact__email-row">
+        <a class="contact__email" href="mailto:{{ person.email }}">{{ person.email }}</a>
+        <button class="copy-button" type="button" data-copy="{{ person.email }}" data-label-copied="{% translate "Email copiado" %}" aria-label="{% translate "Copiar email" %}" hidden>
+          <span class="copy-button__idle">{% icon 'copy' 18 %}</span><span class="copy-button__done">{% icon 'check' 18 %}</span>
+        </button>
+        <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+      </div>
       <ul class="contact__channels" role="list">
         <li><a href="tel:{{ person.phone_href }}">{% icon 'phone' 16 %}{{ person.phone }}</a></li>
         <li><a href="{{ person.linkedin }}" rel="me noopener" target="_blank">{% icon 'linkedin' 16 %}linkedin.com/in/dianobudimboja</a></li>
         <li><a href="{{ person.github }}" rel="me noopener" target="_blank">{% icon 'github' 16 %}github.com/dianobudimboja</a></li>
+        <li><span>{% icon 'map-pin' 16 %}Luanda, Angola</span></li>
       </ul>
     </div>
 
@@ -216,10 +235,11 @@
       <div class="field{% if field.errors %} field--error{% endif %}">
         <label for="{{ field.id_for_label }}">{{ field.label }}</label>
         {{ field }}
+        {% if field.name == 'message' %}<p class="field__hint" data-counter-for="{{ field.id_for_label }}" hidden><span data-count>0</span> / 5000</p>{% endif %}
         {% if field.errors %}<p class="field__error" id="{{ field.id_for_label }}-error">{{ field.errors.0 }}</p>{% endif %}
       </div>
       {% endif %}{% endfor %}
-      <button class="button button--primary form__submit" type="submit">{% translate "Enviar mensagem" %}</button>
+      <button class="button button--primary form__submit" type="submit">{% icon 'send' 16 %}{% translate "Enviar mensagem" %}</button>
     </form>
   </div>
 </section>

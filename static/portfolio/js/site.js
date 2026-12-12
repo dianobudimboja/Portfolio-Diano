@@ -102,4 +102,115 @@
       submit?.setAttribute("aria-disabled", "true");
     });
   }
+  const lang = document.documentElement.lang.startsWith("pt") ? "pt" : "en";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Local time in Luanda, so visitors abroad know when to expect a reply.
+  const clock = document.querySelector("[data-clock]");
+  if (clock && "Intl" in window) {
+    const format = new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : "en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Africa/Luanda",
+    });
+    const tick = () => {
+      const now = new Date();
+      clock.textContent = format.format(now);
+      clock.dateTime = now.toISOString();
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  // Project filters by status. Hidden without JS, where every project shows.
+  const filters = document.querySelector("[data-filters]");
+  if (filters) {
+    const rows = [...document.querySelectorAll(".registry__row")];
+    const announce = document.querySelector("[data-filter-status]");
+    const buttons = [...filters.querySelectorAll("[data-filter]")];
+    filters.hidden = false;
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button || button.getAttribute("aria-pressed") === "true") return;
+      const value = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      let shown = 0;
+      rows.forEach((row) => {
+        const match = value === "all" || row.dataset.status === value;
+        const wasHidden = row.hidden;
+        row.hidden = !match;
+        if (match) {
+          shown += 1;
+          if (!reducedMotion && wasHidden) {
+            row.classList.remove("is-entering");
+            void row.offsetWidth; // restart the animation
+            row.classList.add("is-entering");
+          }
+        }
+      });
+      if (announce) {
+        announce.textContent =
+          lang === "pt"
+            ? `${shown} ${shown === 1 ? "projecto" : "projectos"}`
+            : `${shown} ${shown === 1 ? "project" : "projects"}`;
+      }
+    });
+  }
+
+  // Copy email with confirmation.
+  const copyButton = document.querySelector("[data-copy]");
+  if (copyButton && navigator.clipboard) {
+    const status = document.querySelector("[data-copy-status]");
+    copyButton.hidden = false;
+    let timer;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.copy);
+        copyButton.classList.add("is-copied");
+        if (status) status.textContent = copyButton.dataset.labelCopied;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copyButton.classList.remove("is-copied");
+          if (status) status.textContent = "";
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${copyButton.dataset.copy}`;
+      }
+    });
+  }
+
+  // Character counter for the message field.
+  document.querySelectorAll("[data-counter-for]").forEach((hint) => {
+    const field = document.getElementById(hint.dataset.counterFor);
+    const count = hint.querySelector("[data-count]");
+    if (!field || !count) return;
+    const max = Number(field.getAttribute("maxlength")) || 5000;
+    const update = () => {
+      count.textContent = field.value.length;
+      hint.classList.toggle("is-near-limit", field.value.length > max * 0.9);
+    };
+    hint.hidden = false;
+    field.addEventListener("input", update);
+    update();
+  });
+
+  // Reading progress on case studies.
+  const progress = document.querySelector("[data-progress]");
+  if (progress) {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      progress.style.setProperty("--progress", ratio.toFixed(4));
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) frame = requestAnimationFrame(measure);
+      },
+      { passive: true },
+    );
+    measure();
+  }
 })();

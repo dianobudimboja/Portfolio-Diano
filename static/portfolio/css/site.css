@@ -281,10 +281,28 @@ a {
 }
 
 .site-nav a {
+  position: relative;
+  padding-block: var(--space-2);
   color: var(--text-muted);
   font-size: 0.9375rem;
   text-decoration: none;
   transition: color 0.15s;
+}
+
+/* Current-section indicator, driven by the scroll spy in site.js. */
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.site-nav a[aria-current="true"]::after {
+  transform: scaleX(1);
 }
 
 .site-nav a:hover,
@@ -371,21 +389,60 @@ a {
   line-height: 1.55;
 }
 
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-5);
+}
+
 .availability {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-top: var(--space-5);
   font-size: 0.9375rem;
   font-weight: 500;
 }
 
+.localtime {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .availability__dot {
+  position: relative;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
   background: var(--s-production);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--s-production) 22%, transparent);
+}
+
+/* A slow signal ring: marks things that are live right now. */
+.availability__dot::after,
+.registry .status--production::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--s-production);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .availability__dot::after,
+  .registry .status--production::after {
+    animation: signal 2.8s var(--ease) infinite;
+  }
+}
+
+@keyframes signal {
+  0% { opacity: 0.7; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.6); }
 }
 
 .hero__actions {
@@ -439,6 +496,9 @@ a {
 }
 
 .facts dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--text-faint);
   font-size: var(--fs-sm);
 }
@@ -503,6 +563,9 @@ a {
 }
 
 .subhead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: var(--space-8) 0 var(--space-4);
   color: var(--text-muted);
   font-size: var(--fs-base);
@@ -524,9 +587,31 @@ a {
   white-space: nowrap;
 }
 
-.status::before {
+.status {
+  position: relative;
+}
+
+.registry .status--production::after {
+  inset: auto;
+  left: 0;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+}
+
+.status::before,
+.status-dot {
   content: "";
   flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--status-color, currentColor);
+}
+
+.status-dot {
+  display: inline-block;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -564,9 +649,90 @@ a {
   background: var(--bg-raised);
 }
 
+.icon-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.icon-tile--small {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+}
+
 .registry__main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.registry__text {
   display: grid;
   gap: var(--space-1);
+}
+
+.registry__link:hover .icon-tile,
+.registry__link:focus-visible .icon-tile {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  color: var(--accent);
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.filter:hover {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--button-bg);
+  border-color: var(--button-bg);
+  color: var(--button-ink);
+}
+
+.filter__count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.registry__row.is-entering {
+  animation: row-in 0.35s var(--ease) both;
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
 .registry__name {
@@ -631,8 +797,20 @@ a {
 }
 
 .compact-list__name {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
   grid-row: span 2;
   font-weight: 600;
+}
+
+.compact-list__name .icon {
+  margin-top: 0.25rem;
+  color: var(--text-faint);
+}
+
+.compact-list a:hover .compact-list__name .icon {
+  color: var(--accent);
 }
 
 .compact-list__text {
@@ -741,7 +919,20 @@ a {
 }
 
 .awards__event {
+  position: relative;
+  padding-left: 1.5rem;
   font-weight: 500;
+}
+
+.awards__icon {
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  color: var(--text-faint);
+}
+
+.awards li:has(.awards__result--win) .awards__icon {
+  color: var(--s-beta);
 }
 
 .awards__project {
@@ -780,7 +971,10 @@ a {
 }
 
 .skills__group h3 {
-  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
   font-size: var(--fs-base);
   font-weight: 600;
 }
@@ -823,9 +1017,48 @@ a {
   color: var(--text-muted);
 }
 
+.contact__email-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.copy-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.copy-button:hover {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+.copy-button__done,
+.copy-button.is-copied .copy-button__idle {
+  display: none;
+}
+
+.copy-button.is-copied {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.copy-button.is-copied .copy-button__done {
+  display: inline;
+}
+
 .contact__email {
   display: inline-block;
-  margin-top: var(--space-6);
   font-size: clamp(1.3rem, 1rem + 1.4vw, 1.9rem);
   font-weight: 550;
   font-stretch: 88%;
@@ -844,7 +1077,8 @@ a {
   margin-top: var(--space-6);
 }
 
-.contact__channels a {
+.contact__channels a,
+.contact__channels span {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
@@ -908,6 +1142,17 @@ a {
   border-color: var(--error);
 }
 
+.field__hint {
+  justify-self: end;
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.field__hint.is-near-limit {
+  color: var(--s-beta);
+}
+
 .field__error {
   color: var(--error);
   font-size: var(--fs-sm);
@@ -959,8 +1204,28 @@ a {
 }
 
 .case__domain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   color: var(--text-muted);
   font-size: var(--fs-md);
+}
+
+/* Reading progress for case studies. */
+.progress {
+  position: fixed;
+  inset: 4.25rem 0 auto;
+  z-index: 49;
+  height: 2px;
+  pointer-events: none;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
 }
 
 .case__title {
@@ -1001,6 +1266,9 @@ a {
 }
 
 .case__meta dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--text-faint);
   font-size: var(--fs-sm);
 }
@@ -1139,6 +1407,9 @@ a {
 }
 
 .site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   text-decoration: none;
 }
 
@@ -1222,6 +1493,7 @@ a {
   .registry__link .status { justify-self: start; margin-top: var(--space-2); }
   .registry__year { margin-top: var(--space-2); }
   .registry__go { display: none; }
+  .registry__main .icon-tile { width: 2.25rem; height: 2.25rem; }
 }
 
 @media (max-width: 560px) {

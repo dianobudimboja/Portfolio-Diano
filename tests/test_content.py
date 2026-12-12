@@ -47,3 +47,25 @@ def test_unknown_field_is_rejected(db):
     data["projects"][0]["colour"] = "blue"
     with pytest.raises(content_module.ContentError):
         content_module.sync(data)
+
+
+def test_featured_order_starts_with_nexa_and_orvian(content):
+    names = list(Project.objects.filter(featured=True).values_list("name", flat=True))
+    assert names[:3] == ["NEXA", "Orvian", "AgroIntel"]
+
+
+def test_every_icon_exists():
+    from portfolio.icons import ICONS
+
+    data = content_module.load()
+    for entry in data["projects"] + data["skills"]:
+        assert entry.get("icon") in ICONS, entry.get("slug") or entry.get("name_pt")
+
+
+def test_unknown_icon_is_rejected(tmp_path):
+    data = content_module.load()
+    data["projects"][0]["icon"] = "rocket-emoji"
+    path = tmp_path / "bad.yaml"
+    path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(content_module.ContentError):
+        content_module.load(path)

@@ -13,7 +13,7 @@ msgstr ""
 msgid "Abrir menu"
 msgstr "Open menu"
 
-#: portfolio/templates/portfolio/project.html:48
+#: portfolio/templates/portfolio/project.html:49
 msgid "Abrir o site"
 msgstr "Visit the site"
 
@@ -21,7 +21,7 @@ msgstr "Visit the site"
 msgid "Académico"
 msgstr "Academic"
 
-#: portfolio/templates/portfolio/home.html:62
+#: portfolio/templates/portfolio/home.html:65
 msgid "Actualmente"
 msgstr "Currently"
 
@@ -33,11 +33,11 @@ msgstr "Something went wrong on our side."
 msgid "Alternar tema claro ou escuro"
 msgstr "Switch between light and dark theme"
 
-#: portfolio/templates/portfolio/project.html:57
+#: portfolio/templates/portfolio/project.html:58
 msgid "Ano"
 msgstr "Year"
 
-#: portfolio/models.py:141
+#: portfolio/models.py:151
 msgid "Assunto"
 msgstr "Subject"
 
@@ -49,22 +49,22 @@ msgstr "Subject (optional)"
 msgid "Beta fechado"
 msgstr "Closed beta"
 
-#: portfolio/models.py:121
+#: portfolio/models.py:127
 msgid "Certificação"
 msgstr "Certification"
 
 #: portfolio/templates/portfolio/cv.html:84
-#: portfolio/templates/portfolio/home.html:158
+#: portfolio/templates/portfolio/home.html:170
 msgid "Certificações"
 msgstr "Certifications"
 
-#: portfolio/templates/portfolio/home.html:61
+#: portfolio/templates/portfolio/home.html:64
 msgid "Ciência da Computação, 3.º ano — IMETRO"
 msgstr "Computer Science, 3rd year — IMETRO"
 
 #: portfolio/templates/portfolio/base.html:44
 #: portfolio/templates/portfolio/cv.html:53
-#: portfolio/templates/portfolio/home.html:177
+#: portfolio/templates/portfolio/home.html:189
 msgid "Competências"
 msgstr "Skills"
 
@@ -82,30 +82,34 @@ msgstr ""
 msgid "Contacto"
 msgstr "Contact"
 
+#: portfolio/templates/portfolio/home.html:213
+msgid "Copiar email"
+msgstr "Copy email"
+
 #: portfolio/templates/portfolio/base.html:70
 msgid "Código deste site"
 msgstr "Source code"
 
 #: portfolio/templates/portfolio/base.html:52
-#: portfolio/templates/portfolio/home.html:49
+#: portfolio/templates/portfolio/home.html:52
 msgid "Descarregar CV"
 msgstr "Download CV"
 
-#: portfolio/templates/portfolio/home.html:46
+#: portfolio/templates/portfolio/home.html:47
 msgid "Disponível para funções Full Stack e Backend"
 msgstr "Available for Full Stack and Backend roles"
 
-#: portfolio/templates/portfolio/home.html:64
-#: portfolio/templates/portfolio/project.html:60
+#: portfolio/templates/portfolio/home.html:67
+#: portfolio/templates/portfolio/project.html:61
 msgid "Distinção"
 msgstr "Recognition"
 
 #: portfolio/templates/portfolio/cv.html:90
-#: portfolio/templates/portfolio/home.html:146
+#: portfolio/templates/portfolio/home.html:158
 msgid "Distinções e programas"
 msgstr "Awards and programmes"
 
-#: portfolio/templates/portfolio/home.html:186
+#: portfolio/templates/portfolio/home.html:198
 msgid "Em aprofundamento:"
 msgstr "Currently deepening:"
 
@@ -117,9 +121,13 @@ msgstr "In development"
 msgid "Em produção"
 msgstr "In production"
 
-#: portfolio/forms.py:36 portfolio/models.py:140
+#: portfolio/forms.py:36 portfolio/models.py:150
 msgid "Email"
 msgstr "Email"
+
+#: portfolio/templates/portfolio/home.html:213
+msgid "Email copiado"
+msgstr "Email copied"
 
 #: portfolio/templates/portfolio/base.html:7
 #: portfolio/templates/portfolio/base.html:17
@@ -146,7 +154,7 @@ msgstr ""
 msgid "English"
 msgstr "English"
 
-#: portfolio/templates/portfolio/home.html:222
+#: portfolio/templates/portfolio/home.html:242
 msgid "Enviar mensagem"
 msgstr "Send message"
 
@@ -162,12 +170,12 @@ msgstr "Write at least 10 characters."
 msgid "Esta página não existe."
 msgstr "This page does not exist."
 
-#: portfolio/templates/portfolio/project.html:56
+#: portfolio/templates/portfolio/project.html:57
 msgid "Estado"
 msgstr "Status"
 
 #: portfolio/templates/portfolio/cv.html:58
-#: portfolio/templates/portfolio/home.html:118 portfolio/models.py:80
+#: portfolio/templates/portfolio/home.html:130 portfolio/models.py:81
 msgid "Experiência"
 msgstr "Experience"
 
@@ -175,17 +183,21 @@ msgstr "Experience"
 msgid "Fechar menu"
 msgstr "Close menu"
 
+#: portfolio/templates/portfolio/home.html:79
+msgid "Filtrar projectos por estado"
+msgstr "Filter projects by status"
+
 #: portfolio/templates/portfolio/cv.html:77
-#: portfolio/templates/portfolio/home.html:61
-#: portfolio/templates/portfolio/home.html:136 portfolio/models.py:81
+#: portfolio/templates/portfolio/home.html:64
+#: portfolio/templates/portfolio/home.html:148 portfolio/models.py:82
 msgid "Formação"
 msgstr "Education"
 
-#: portfolio/templates/portfolio/home.html:62
+#: portfolio/templates/portfolio/home.html:65
 msgid "Fundador e engenheiro de software na Cientificando"
 msgstr "Founder and software engineer at Cientificando"
 
-#: portfolio/templates/portfolio/home.html:95
+#: portfolio/templates/portfolio/home.html:107
 msgid "Hackathons, protótipos e projectos académicos"
 msgstr "Hackathons, prototypes and academic projects"
 
@@ -197,7 +209,7 @@ msgstr "Home"
 msgid "Luanda, Angola."
 msgstr "Luanda, Angola."
 
-#: portfolio/forms.py:38 portfolio/models.py:142
+#: portfolio/forms.py:38 portfolio/models.py:152
 msgid "Mensagem"
 msgstr "Message"
 
@@ -209,7 +221,7 @@ msgstr "Message sent. I usually reply within 1 to 2 working days."
 msgid "Navegação principal"
 msgstr "Main navigation"
 
-#: portfolio/forms.py:35 portfolio/models.py:139
+#: portfolio/forms.py:35 portfolio/models.py:149
 msgid "Nome"
 msgstr "Name"
 
@@ -235,19 +247,19 @@ msgstr "The error has been logged. Try again in a moment or write directly to"
 msgid "O formulário expirou. Recarregue a página e tente de novo."
 msgstr "The form has expired. Reload the page and try again."
 
-#: portfolio/templates/portfolio/project.html:66
+#: portfolio/templates/portfolio/project.html:67
 msgid "O problema"
 msgstr "The problem"
 
-#: portfolio/templates/portfolio/project.html:70
+#: portfolio/templates/portfolio/project.html:71
 msgid "O que construí"
 msgstr "What I built"
 
-#: portfolio/templates/portfolio/home.html:178
+#: portfolio/templates/portfolio/home.html:190
 msgid "O que uso no dia-a-dia, e, a cinzento, o que estou a aprofundar."
 msgstr "What I use day to day and, in grey, what I am currently deepening."
 
-#: portfolio/templates/portfolio/project.html:59
+#: portfolio/templates/portfolio/project.html:60
 msgid "Organização"
 msgstr "Organisation"
 
@@ -255,16 +267,16 @@ msgstr "Organisation"
 msgid "Painel"
 msgstr "Dashboard"
 
-#: portfolio/templates/portfolio/project.html:58
+#: portfolio/templates/portfolio/project.html:59
 msgid "Papel"
 msgstr "Role"
 
 #: portfolio/templates/portfolio/base.html:43
-#: portfolio/templates/portfolio/home.html:114
+#: portfolio/templates/portfolio/home.html:126
 msgid "Percurso"
 msgstr "Journey"
 
-#: portfolio/templates/portfolio/project.html:74
+#: portfolio/templates/portfolio/project.html:75
 msgid "Pontos técnicos"
 msgstr "Technical highlights"
 
@@ -272,7 +284,7 @@ msgstr "Technical highlights"
 msgid "Português"
 msgstr "Portuguese"
 
-#: portfolio/templates/portfolio/home.html:198
+#: portfolio/templates/portfolio/home.html:210
 msgid ""
 "Procuro funções de desenvolvimento Full Stack ou Backend e estou aberto a "
 "colaborar em produtos com impacto em Angola. Respondo normalmente em 1 a 2 "
@@ -282,7 +294,7 @@ msgstr ""
 "collaborating on products with impact in Angola. I usually reply within 1 to"
 " 2 working days."
 
-#: portfolio/templates/portfolio/home.html:73
+#: portfolio/templates/portfolio/home.html:76
 msgid ""
 "Produtos que concebi e construo, com o estado real de cada um. Abra um "
 "projecto para ver o problema, a solução e as decisões técnicas."
@@ -290,17 +302,17 @@ msgstr ""
 "Products I have designed and build, each with its real status. Open a "
 "project to see the problem, the solution and the technical decisions."
 
-#: portfolio/models.py:120
+#: portfolio/models.py:126
 msgid "Programa"
 msgstr "Programme"
 
-#: portfolio/templates/portfolio/project.html:82
+#: portfolio/templates/portfolio/project.html:83
 msgid "Projecto seguinte"
 msgstr "Next project"
 
 #: portfolio/templates/portfolio/base.html:42
 #: portfolio/templates/portfolio/cv.html:66
-#: portfolio/templates/portfolio/home.html:72
+#: portfolio/templates/portfolio/home.html:75
 #: portfolio/templates/portfolio/project.html:28
 msgid "Projectos"
 msgstr "Projects"
@@ -309,7 +321,7 @@ msgstr "Projects"
 msgid "Protótipo"
 msgstr "Prototype"
 
-#: portfolio/models.py:119
+#: portfolio/models.py:125
 msgid "Prémio"
 msgstr "Award"
 
@@ -323,7 +335,7 @@ msgid ""
 "hora."
 msgstr "Too many messages were sent from this address. Try again in an hour."
 
-#: portfolio/templates/portfolio/home.html:55
+#: portfolio/templates/portfolio/home.html:58
 msgid "Retrato de Diano C. Budimbo Já"
 msgstr "Portrait of Diano C. Budimbo Já"
 
@@ -331,27 +343,31 @@ msgstr "Portrait of Diano C. Budimbo Já"
 msgid "Saltar para o conteúdo"
 msgstr "Skip to content"
 
-#: portfolio/templates/portfolio/home.html:63
+#: portfolio/templates/portfolio/home.html:66
 msgid "Stack principal"
 msgstr "Main stack"
 
-#: portfolio/templates/portfolio/project.html:40
+#: portfolio/templates/portfolio/home.html:80
+msgid "Todos"
+msgstr "All"
+
+#: portfolio/templates/portfolio/project.html:41
 msgid "Todos os projectos"
 msgstr "All projects"
 
-#: portfolio/templates/portfolio/home.html:197
+#: portfolio/templates/portfolio/home.html:209
 msgid "Vamos conversar"
 msgstr "Let's talk"
 
-#: portfolio/templates/portfolio/home.html:64
+#: portfolio/templates/portfolio/home.html:67
 msgid "Vencedor do PMI Angola Hackathon 2026"
 msgstr "Winner of the PMI Angola Hackathon 2026"
 
-#: portfolio/templates/portfolio/project.html:49
+#: portfolio/templates/portfolio/project.html:50
 msgid "Ver código"
 msgstr "View code"
 
-#: portfolio/templates/portfolio/home.html:48
+#: portfolio/templates/portfolio/home.html:51
 msgid "Ver projectos"
 msgstr "View projects"
 
@@ -359,11 +375,15 @@ msgstr "View projects"
 msgid "Voltar ao início"
 msgstr "Back to home"
 
-#: portfolio/models.py:149
+#: portfolio/templates/portfolio/home.html:48
+msgid "em Luanda"
+msgstr "in Luanda"
+
+#: portfolio/models.py:159
 msgid "mensagem de contacto"
 msgstr "contact message"
 
-#: portfolio/models.py:150
+#: portfolio/models.py:160
 msgid "mensagens de contacto"
 msgstr "contact messages"
 

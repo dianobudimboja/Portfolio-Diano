@@ -35,12 +35,13 @@
 {% endblock %}
 
 {% block content %}
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
 <article class="case">
   <div class="wrap">
     <a class="back-link" href="{% url 'portfolio:home' %}#projectos">{% icon 'arrow-left' 16 %}{% translate "Todos os projectos" %}</a>
 
     <header class="case__head">
-      <p class="case__domain">{{ project|t:'domain' }}</p>
+      <p class="case__domain"><span class="icon-tile">{% icon project.icon 20 %}</span>{{ project|t:'domain' }}</p>
       <h1 class="case__title">{{ project.name }}</h1>
       <p class="case__lead">{{ project|t:'summary' }}</p>
       {% if project.live_url or project.repo_url %}
@@ -53,12 +54,12 @@
 
     <div class="case__body">
       <dl class="case__meta">
-        <div><dt>{% translate "Estado" %}</dt><dd><span class="status status--{{ project.status }}">{{ project.get_status_display }}</span></dd></div>
-        <div><dt>{% translate "Ano" %}</dt><dd>{{ project.year }}</dd></div>
-        {% if project.role_pt %}<div><dt>{% translate "Papel" %}</dt><dd>{{ project|t:'role' }}</dd></div>{% endif %}
-        {% if project.organisation %}<div><dt>{% translate "Organização" %}</dt><dd>{{ project.organisation }}</dd></div>{% endif %}
-        {% if project.recognition_pt %}<div><dt>{% translate "Distinção" %}</dt><dd>{{ project|t:'recognition' }}</dd></div>{% endif %}
-        <div><dt>Stack</dt><dd><ul class="tags" role="list">{% for tech in project.stack %}<li>{{ tech|loc }}</li>{% endfor %}</ul></dd></div>
+        <div><dt>{% icon 'activity' 15 %}{% translate "Estado" %}</dt><dd><span class="status status--{{ project.status }}">{{ project.get_status_display }}</span></dd></div>
+        <div><dt>{% icon 'calendar' 15 %}{% translate "Ano" %}</dt><dd>{{ project.year }}</dd></div>
+        {% if project.role_pt %}<div><dt>{% icon 'user' 15 %}{% translate "Papel" %}</dt><dd>{{ project|t:'role' }}</dd></div>{% endif %}
+        {% if project.organisation %}<div><dt>{% icon 'building' 15 %}{% translate "Organização" %}</dt><dd>{{ project.organisation }}</dd></div>{% endif %}
+        {% if project.recognition_pt %}<div><dt>{% icon 'trophy' 15 %}{% translate "Distinção" %}</dt><dd>{{ project|t:'recognition' }}</dd></div>{% endif %}
+        <div><dt>{% icon 'layers' 15 %}Stack</dt><dd><ul class="tags" role="list">{% for tech in project.stack %}<li>{{ tech|loc }}</li>{% endfor %}</ul></dd></div>
       </dl>
 
       <div class="prose">
