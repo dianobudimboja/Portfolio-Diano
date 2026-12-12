@@ -40,6 +40,7 @@ class Project(Localized):
 
     slug = models.SlugField(max_length=80, unique=True)
     name = models.CharField(max_length=80)
+    icon = models.CharField(max_length=40, default="layers")
     order = models.PositiveSmallIntegerField(default=0)
     featured = models.BooleanField(default=True)
     status = models.CharField(max_length=20, choices=Status.choices)
@@ -99,9 +100,14 @@ class Experience(Localized):
     def __str__(self) -> str:
         return f"{self.title_pt} — {self.organisation}"
 
+    @property
+    def icon(self) -> str:
+        return "graduation-cap" if self.kind == self.Kind.EDUCATION else "briefcase"
+
 
 class SkillGroup(Localized):
     order = models.PositiveSmallIntegerField(default=0)
+    icon = models.CharField(max_length=40, default="code")
     name_pt = models.CharField(max_length=80)
     name_en = models.CharField(max_length=80, blank=True)
     items = models.JSONField(default=list, help_text="Tools used in day-to-day work.")
@@ -133,6 +139,10 @@ class Recognition(Localized):
 
     def __str__(self) -> str:
         return f"{self.event} — {self.result_pt}"
+
+    @property
+    def icon(self) -> str:
+        return {"award": "trophy", "programme": "flag", "certificate": "badge-check"}[self.kind]
 
 
 class ContactMessage(models.Model):

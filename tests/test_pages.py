@@ -93,3 +93,16 @@ def test_inline_theme_script_matches_csp_hash(client, content):
 
 def test_admin_is_not_at_default_path(client):
     assert client.get("/admin/").status_code == 404
+
+
+def test_status_filters_render_with_counts(client, content):
+    html = client.get("/").content.decode()
+    assert "data-filters hidden" in html  # revealed by JS; without JS every project shows
+    assert 'data-filter="development"' in html
+    assert 'data-status="production"' in html
+
+
+def test_local_time_and_copy_button(client, content):
+    html = client.get("/en/").content.decode()
+    assert "data-clock" in html and "in Luanda" in html
+    assert 'data-copy="diano.budimboja@gmail.com"' in html

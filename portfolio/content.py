@@ -7,6 +7,7 @@ from django.conf import settings
 from django.contrib.sites.models import Site
 from django.db import transaction
 
+from .icons import ICONS
 from .models import Experience, Project, Recognition, SkillGroup
 
 CONTENT_FILE = Path(settings.BASE_DIR) / "content" / "portfolio.yaml"
@@ -35,6 +36,10 @@ def load(path: Path = CONTENT_FILE) -> dict:
     slugs = [p["slug"] for p in data.get("projects", [])]
     if len(slugs) != len(set(slugs)):
         raise ContentError("Project slugs must be unique.")
+    for section in ("projects", "skills"):
+        for entry in data.get(section, []):
+            if entry.get("icon") and entry["icon"] not in ICONS:
+                raise ContentError(f"Unknown icon {entry['icon']!r} in {section}")
     for project in data.get("projects", []):
         if project["status"] not in statuses:
             raise ContentError(f"Unknown status {project['status']!r} for project {project['slug']!r}")

@@ -9,102 +9,101 @@
 # to a recruiter does more harm than no link.
 
 projects:
-  - slug: cientificando
-    name: Plataforma Cientificando
+  - slug: nexa
+    name: NEXA
+    icon: network
     featured: true
-    status: production
+    status: development
     year: "2026"
     organisation: Cientificando
-    domain_pt: Plataforma institucional
-    domain_en: Institutional platform
-    summary_pt: Site oficial e plataforma de gestão de conteúdos da Cientificando, com API em Django REST Framework e frontend em React.
-    summary_en: Official website and content management platform for Cientificando, with a Django REST Framework API and a React frontend.
+    domain_pt: Inteligência artificial
+    domain_en: Artificial intelligence
+    summary_pt: Plataforma para organizações usarem agentes de IA, bases de conhecimento e workflows nos seus processos.
+    summary_en: Platform that lets organisations use AI agents, knowledge bases and workflows in their own processes.
     problem_pt: >-
-      A Cientificando precisava de deixar de ser apenas uma página estática e
-      passar a ter uma presença institucional gerida pela própria equipa:
-      projectos, equipa, notícias e contactos actualizados sem mexer em código.
+      As organizações querem usar IA mas acabam com um chatbot genérico que não
+      conhece os seus documentos nem se liga aos seus processos.
     problem_en: >-
-      Cientificando needed to move beyond a static page to an institutional
-      presence the team manages itself: projects, team, news and contacts kept
-      up to date without touching code.
+      Organisations want to use AI but end up with a generic chatbot that does
+      not know their documents or connect to their processes.
     solution_pt: >-
-      Separei o sistema em duas partes: uma API em Django REST Framework, com
-      painel de gestão próprio, e um frontend em React que consome a API. O
-      site foi primeiro HTML estático, depois Flask, e chegou à terceira versão
-      com esta arquitectura, alojada em planos gratuitos (Render, Neon e
-      Vercel) para manter o custo operacional em zero.
+      A NEXA é desenhada como um monólito modular em Django e Django REST
+      Framework, com componentes separados para agentes, conhecimento e
+      workflows. Cada organização liga as suas fontes de informação e define
+      fluxos de trabalho em que os agentes actuam. O MVP está em
+      desenvolvimento desde Agosto de 2026.
     solution_en: >-
-      I split the system in two: a Django REST Framework API with its own
-      management panel, and a React frontend that consumes it. The site started
-      as static HTML, moved to Flask, and reached its third version with this
-      architecture, hosted on free tiers (Render, Neon and Vercel) to keep
-      running costs at zero.
-    role_pt: Arquitectura, backend, frontend e deploy
-    role_en: Architecture, backend, frontend and deployment
+      NEXA is designed as a modular monolith in Django and Django REST
+      Framework, with separate components for agents, knowledge and
+      workflows. Each organisation connects its information sources and
+      defines workflows in which agents act. The MVP has been in development
+      since August 2026.
+    role_pt: Arquitectura e desenvolvimento
+    role_en: Architecture and development
     highlights_pt:
-      - API REST em Django REST Framework com painel de gestão de conteúdos
-      - Frontend React desacoplado, alojado na Vercel
-      - Base de dados PostgreSQL gerida (Neon) e backend no Render
-      - Identidade visual aplicada a partir do manual de marca oficial
+      - Arquitectura de monólito modular com fronteiras de domínio claras
+      - Componentes de agentes, conhecimento e workflows
+      - Integração de LLMs por API
     highlights_en:
-      - REST API in Django REST Framework with a content management panel
-      - Decoupled React frontend hosted on Vercel
-      - Managed PostgreSQL (Neon) with the backend on Render
-      - Visual identity applied from the official brand manual
-    stack: [Python, Django, Django REST Framework, React, PostgreSQL, Render, Vercel]
-    live_url: https://cientificando.vercel.app
-    repo_url: ""
-
-  - slug: lusona
-    name: Lusona
-    featured: true
-    status: beta
-    year: "2025–2026"
-    organisation: ""
-    domain_pt: Imobiliário
-    domain_en: Real estate
-    summary_pt: Marketplace de arrendamento directo entre senhorio e inquilino em Luanda, com app móvel e verificação de anúncios.
-    summary_en: Direct landlord-to-tenant rental marketplace for Luanda, with a mobile app and listing verification.
-    problem_pt: >-
-      Arrendar casa em Luanda passa quase sempre por intermediários informais,
-      comissões opacas e anúncios falsos. Senhorios e inquilinos não têm um
-      canal directo e fiável.
-    problem_en: >-
-      Renting a home in Luanda usually goes through informal middlemen, opaque
-      fees and fake listings. Landlords and tenants lack a direct, trustworthy
-      channel.
-    solution_pt: >-
-      Construí um backend Django organizado em oito módulos de domínio, com
-      autenticação JWT, um sistema heurístico que pontua anúncios suspeitos e
-      geração de contratos em PDF. A app é feita em React Native com Expo e a
-      versão web em React. O projecto migrou de Flask para Django e de Flutter
-      para React Native à medida que os requisitos ficaram claros. Está em beta
-      fechado, com verificação de telemóvel feita por moderadores.
-    solution_en: >-
-      I built a Django backend organised into eight domain modules, with JWT
-      authentication, a heuristic system that scores suspicious listings and
-      PDF contract generation. The app is built with React Native and Expo,
-      and the web version with React. The project moved from Flask to Django
-      and from Flutter to React Native as requirements became clear. It is in
-      closed beta, with phone verification handled by moderators.
-    role_pt: Produto, arquitectura, backend e app móvel
-    role_en: Product, architecture, backend and mobile app
-    highlights_pt:
-      - Oito módulos de domínio num monólito modular Django
-      - Pontuação heurística de anúncios suspeitos
-      - Contratos de arrendamento gerados em PDF
-      - App React Native/Expo integrada com a API por JWT
-    highlights_en:
-      - Eight domain modules in a modular Django monolith
-      - Heuristic scoring of suspicious listings
-      - Rental contracts generated as PDF
-      - React Native/Expo app integrated with the API through JWT
-    stack: [Python, Django, Django REST Framework, JWT, React Native, Expo, React, Supabase]
+      - Modular monolith architecture with clear domain boundaries
+      - Agent, knowledge and workflow components
+      - LLM integration through APIs
+    stack: [Python, Django, Django REST Framework, PostgreSQL, LLMs]
     live_url: ""
     repo_url: ""
 
+
+  - slug: orvian
+    name: Orvian
+    icon: layout-grid
+    featured: true
+    status: development
+    year: "2026"
+    organisation: ""
+    domain_pt: Gestão empresarial
+    domain_en: Business software
+    summary_pt: Espaço de trabalho unificado para empresas — tarefas, comunicação, CRM e um módulo de ERP e facturação — com integração a ERPs externos.
+    summary_en: Unified business workspace — tasks, communication, CRM and an ERP and invoicing module — that also integrates with external ERPs.
+    problem_pt: >-
+      Pequenas e médias empresas usam uma ferramenta para tarefas, outra para
+      clientes, outra para facturação e o WhatsApp para o resto. A informação
+      fica espalhada e ninguém tem a visão completa.
+    problem_en: >-
+      Small and medium businesses use one tool for tasks, another for
+      customers, another for invoicing and WhatsApp for everything else.
+      Information is scattered and nobody has the full picture.
+    solution_pt: >-
+      Fiz a engenharia reversa de plataformas como o Bitrix24, o Primavera e o
+      NEGOMIL para definir um produto que junta colaboração, CRM e gestão num
+      único espaço. O Orvian ERP é um módulo do produto, e a plataforma também
+      se integra com ERPs que a empresa já use. Comecei pela documentação
+      completa (PRD, arquitectura e API) e pela identidade visual antes do
+      código.
+    solution_en: >-
+      I reverse-engineered platforms such as Bitrix24, Primavera and NEGOMIL
+      to define a product that brings collaboration, CRM and management into
+      a single workspace. Orvian ERP is a module of the product, and the
+      platform also integrates with ERPs a company already uses. I started
+      with complete documentation (PRD, architecture and API) and the visual
+      identity before writing code.
+    role_pt: Produto, documentação técnica e arquitectura
+    role_en: Product, technical documentation and architecture
+    highlights_pt:
+      - PRD, arquitectura e especificação de API escritas antes do código
+      - Módulo de ERP e facturação próprio
+      - Integração com ERPs externos para empresas que não queiram migrar
+    highlights_en:
+      - PRD, architecture and API specification written before code
+      - Native ERP and invoicing module
+      - Integration with external ERPs for companies that do not want to migrate
+    stack: [Python, Django, Django REST Framework, React, PostgreSQL]
+    live_url: ""
+    repo_url: ""
+
+
   - slug: agrointel
-    name: AgroIntel AI
+    name: AgroIntel
+    icon: sprout
     featured: true
     status: development
     year: "2026"
@@ -153,96 +152,10 @@ projects:
     live_url: ""
     repo_url: ""
 
-  - slug: nexa
-    name: NEXA
-    featured: true
-    status: development
-    year: "2026"
-    organisation: Cientificando
-    domain_pt: Inteligência artificial
-    domain_en: Artificial intelligence
-    summary_pt: Plataforma para organizações usarem agentes de IA, bases de conhecimento e workflows nos seus processos.
-    summary_en: Platform that lets organisations use AI agents, knowledge bases and workflows in their own processes.
-    problem_pt: >-
-      As organizações querem usar IA mas acabam com um chatbot genérico que não
-      conhece os seus documentos nem se liga aos seus processos.
-    problem_en: >-
-      Organisations want to use AI but end up with a generic chatbot that does
-      not know their documents or connect to their processes.
-    solution_pt: >-
-      A NEXA é desenhada como um monólito modular em Django e Django REST
-      Framework, com componentes separados para agentes, conhecimento e
-      workflows. Cada organização liga as suas fontes de informação e define
-      fluxos de trabalho em que os agentes actuam. O MVP está em
-      desenvolvimento desde Agosto de 2026.
-    solution_en: >-
-      NEXA is designed as a modular monolith in Django and Django REST
-      Framework, with separate components for agents, knowledge and
-      workflows. Each organisation connects its information sources and
-      defines workflows in which agents act. The MVP has been in development
-      since August 2026.
-    role_pt: Arquitectura e desenvolvimento
-    role_en: Architecture and development
-    highlights_pt:
-      - Arquitectura de monólito modular com fronteiras de domínio claras
-      - Componentes de agentes, conhecimento e workflows
-      - Integração de LLMs por API
-    highlights_en:
-      - Modular monolith architecture with clear domain boundaries
-      - Agent, knowledge and workflow components
-      - LLM integration through APIs
-    stack: [Python, Django, Django REST Framework, PostgreSQL, LLMs]
-    live_url: ""
-    repo_url: ""
-
-  - slug: orvian
-    name: Orvian
-    featured: true
-    status: development
-    year: "2026"
-    organisation: ""
-    domain_pt: Gestão empresarial
-    domain_en: Business software
-    summary_pt: Espaço de trabalho unificado para empresas — tarefas, comunicação, CRM e um módulo de ERP e facturação — com integração a ERPs externos.
-    summary_en: Unified business workspace — tasks, communication, CRM and an ERP and invoicing module — that also integrates with external ERPs.
-    problem_pt: >-
-      Pequenas e médias empresas usam uma ferramenta para tarefas, outra para
-      clientes, outra para facturação e o WhatsApp para o resto. A informação
-      fica espalhada e ninguém tem a visão completa.
-    problem_en: >-
-      Small and medium businesses use one tool for tasks, another for
-      customers, another for invoicing and WhatsApp for everything else.
-      Information is scattered and nobody has the full picture.
-    solution_pt: >-
-      Fiz a engenharia reversa de plataformas como o Bitrix24, o Primavera e o
-      NEGOMIL para definir um produto que junta colaboração, CRM e gestão num
-      único espaço. O Orvian ERP é um módulo do produto, e a plataforma também
-      se integra com ERPs que a empresa já use. Comecei pela documentação
-      completa (PRD, arquitectura e API) e pela identidade visual antes do
-      código.
-    solution_en: >-
-      I reverse-engineered platforms such as Bitrix24, Primavera and NEGOMIL
-      to define a product that brings collaboration, CRM and management into
-      a single workspace. Orvian ERP is a module of the product, and the
-      platform also integrates with ERPs a company already uses. I started
-      with complete documentation (PRD, architecture and API) and the visual
-      identity before writing code.
-    role_pt: Produto, documentação técnica e arquitectura
-    role_en: Product, technical documentation and architecture
-    highlights_pt:
-      - PRD, arquitectura e especificação de API escritas antes do código
-      - Módulo de ERP e facturação próprio
-      - Integração com ERPs externos para empresas que não queiram migrar
-    highlights_en:
-      - PRD, architecture and API specification written before code
-      - Native ERP and invoicing module
-      - Integration with external ERPs for companies that do not want to migrate
-    stack: [Python, Django, Django REST Framework, React, PostgreSQL]
-    live_url: ""
-    repo_url: ""
 
   - slug: solvo
     name: Solvo
+    icon: wrench
     featured: true
     status: development
     year: "2026"
@@ -281,8 +194,108 @@ projects:
     live_url: ""
     repo_url: ""
 
+
+  - slug: lusona
+    name: Lusona
+    icon: house
+    featured: true
+    status: beta
+    year: "2025–2026"
+    organisation: ""
+    domain_pt: Imobiliário
+    domain_en: Real estate
+    summary_pt: Marketplace de arrendamento directo entre senhorio e inquilino em Luanda, com app móvel e verificação de anúncios.
+    summary_en: Direct landlord-to-tenant rental marketplace for Luanda, with a mobile app and listing verification.
+    problem_pt: >-
+      Arrendar casa em Luanda passa quase sempre por intermediários informais,
+      comissões opacas e anúncios falsos. Senhorios e inquilinos não têm um
+      canal directo e fiável.
+    problem_en: >-
+      Renting a home in Luanda usually goes through informal middlemen, opaque
+      fees and fake listings. Landlords and tenants lack a direct, trustworthy
+      channel.
+    solution_pt: >-
+      Construí um backend Django organizado em oito módulos de domínio, com
+      autenticação JWT, um sistema heurístico que pontua anúncios suspeitos e
+      geração de contratos em PDF. A app é feita em React Native com Expo e a
+      versão web em React. O projecto migrou de Flask para Django e de Flutter
+      para React Native à medida que os requisitos ficaram claros. Está em beta
+      fechado, com verificação de telemóvel feita por moderadores.
+    solution_en: >-
+      I built a Django backend organised into eight domain modules, with JWT
+      authentication, a heuristic system that scores suspicious listings and
+      PDF contract generation. The app is built with React Native and Expo,
+      and the web version with React. The project moved from Flask to Django
+      and from Flutter to React Native as requirements became clear. It is in
+      closed beta, with phone verification handled by moderators.
+    role_pt: Produto, arquitectura, backend e app móvel
+    role_en: Product, architecture, backend and mobile app
+    highlights_pt:
+      - Oito módulos de domínio num monólito modular Django
+      - Pontuação heurística de anúncios suspeitos
+      - Contratos de arrendamento gerados em PDF
+      - App React Native/Expo integrada com a API por JWT
+    highlights_en:
+      - Eight domain modules in a modular Django monolith
+      - Heuristic scoring of suspicious listings
+      - Rental contracts generated as PDF
+      - React Native/Expo app integrated with the API through JWT
+    stack: [Python, Django, Django REST Framework, JWT, React Native, Expo, React, Supabase]
+    live_url: ""
+    repo_url: ""
+
+
+  - slug: cientificando
+    name: Plataforma Cientificando
+    icon: globe
+    featured: true
+    status: production
+    year: "2026"
+    organisation: Cientificando
+    domain_pt: Plataforma institucional
+    domain_en: Institutional platform
+    summary_pt: Site oficial e plataforma de gestão de conteúdos da Cientificando, com API em Django REST Framework e frontend em React.
+    summary_en: Official website and content management platform for Cientificando, with a Django REST Framework API and a React frontend.
+    problem_pt: >-
+      A Cientificando precisava de deixar de ser apenas uma página estática e
+      passar a ter uma presença institucional gerida pela própria equipa:
+      projectos, equipa, notícias e contactos actualizados sem mexer em código.
+    problem_en: >-
+      Cientificando needed to move beyond a static page to an institutional
+      presence the team manages itself: projects, team, news and contacts kept
+      up to date without touching code.
+    solution_pt: >-
+      Separei o sistema em duas partes: uma API em Django REST Framework, com
+      painel de gestão próprio, e um frontend em React que consome a API. O
+      site foi primeiro HTML estático, depois Flask, e chegou à terceira versão
+      com esta arquitectura, alojada em planos gratuitos (Render, Neon e
+      Vercel) para manter o custo operacional em zero.
+    solution_en: >-
+      I split the system in two: a Django REST Framework API with its own
+      management panel, and a React frontend that consumes it. The site started
+      as static HTML, moved to Flask, and reached its third version with this
+      architecture, hosted on free tiers (Render, Neon and Vercel) to keep
+      running costs at zero.
+    role_pt: Arquitectura, backend, frontend e deploy
+    role_en: Architecture, backend, frontend and deployment
+    highlights_pt:
+      - API REST em Django REST Framework com painel de gestão de conteúdos
+      - Frontend React desacoplado, alojado na Vercel
+      - Base de dados PostgreSQL gerida (Neon) e backend no Render
+      - Identidade visual aplicada a partir do manual de marca oficial
+    highlights_en:
+      - REST API in Django REST Framework with a content management panel
+      - Decoupled React frontend hosted on Vercel
+      - Managed PostgreSQL (Neon) with the backend on Render
+      - Visual identity applied from the official brand manual
+    stack: [Python, Django, Django REST Framework, React, PostgreSQL, Render, Vercel]
+    live_url: https://cientificando.vercel.app
+    repo_url: ""
+
+
   - slug: saudelink
     name: SaúdeLink
+    icon: heart-pulse
     featured: false
     status: prototype
     year: "2026"
@@ -319,8 +332,10 @@ projects:
     live_url: ""
     repo_url: ""
 
+
   - slug: imbono
     name: IMBONO
+    icon: shopping-bag
     featured: false
     status: prototype
     year: "2026"
@@ -354,8 +369,10 @@ projects:
     live_url: ""
     repo_url: ""
 
+
   - slug: taskforge
     name: TaskForge API
+    icon: list-checks
     featured: false
     status: academic
     year: "2026"
@@ -391,8 +408,10 @@ projects:
     live_url: ""
     repo_url: ""
 
+
   - slug: conta-certa
     name: Conta Certa
+    icon: wallet
     featured: false
     status: prototype
     year: "2025"
@@ -427,8 +446,10 @@ projects:
     live_url: ""
     repo_url: ""
 
+
   - slug: medintel
     name: MedIntel
+    icon: stethoscope
     featured: false
     status: prototype
     year: "2026"
@@ -461,8 +482,10 @@ projects:
     live_url: ""
     repo_url: ""
 
+
   - slug: sab
     name: SAB
+    icon: landmark
     featured: false
     status: academic
     year: "2026"
@@ -558,26 +581,32 @@ experience:
 
 skills:
   - name_pt: Backend
+    icon: server
     name_en: Backend
     items: [Python, Django, Django REST Framework, Flask, SQLAlchemy, {pt: APIs REST, en: REST APIs}, {pt: JWT e RBAC, en: JWT and RBAC}]
     learning: []
   - name_pt: Frontend e mobile
+    icon: monitor-smartphone
     name_en: Frontend and mobile
     items: [JavaScript, TypeScript, React, React Native, Expo, {pt: HTML e CSS, en: HTML and CSS}]
     learning: [Flutter]
   - name_pt: Dados
+    icon: database
     name_en: Data
     items: [PostgreSQL, SQLite, MySQL, Supabase, SQL]
     learning: [Data warehousing]
   - name_pt: Engenharia
+    icon: git-branch
     name_en: Engineering
     items: [{pt: Arquitectura em camadas, en: Layered architecture}, {pt: Monólito modular, en: Modular monolith}, SOLID, UML, {pt: Engenharia de requisitos, en: Requirements engineering}, Git, GitHub, Pytest]
     learning: [Docker, GitHub Actions, CI/CD]
   - name_pt: Inteligência artificial
+    icon: cpu
     name_en: Artificial intelligence
     items: [{pt: Integração de LLMs por API, en: LLM integration via API}, {pt: Análise de imagem com IA, en: AI image analysis}, {pt: Engenharia de prompts, en: Prompt engineering}]
     learning: [{pt: Arquitectura de agentes, en: Agent architecture}]
   - name_pt: Outras linguagens
+    icon: code
     name_en: Other languages
     items: [C, Java, Dart]
     learning: []
@@ -600,7 +629,7 @@ recognition:
     event: LISPA JumpStart
     result_pt: Seleccionado
     result_en: Selected
-    project: AgroIntel AI
+    project: AgroIntel
   - kind: programme
     year: "2026"
     event: ANGOTIC

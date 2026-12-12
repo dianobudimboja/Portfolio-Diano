@@ -65,9 +65,9 @@
   <div class="wrap site-footer__inner">
     <p>&copy; {% now "Y" %} {{ person.name }}. {% translate "Luanda, Angola." %}</p>
     <ul class="site-footer__links" role="list">
-      <li><a href="{{ person.github }}" rel="me noopener" target="_blank">GitHub</a></li>
-      <li><a href="{{ person.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a></li>
-      <li><a href="https://github.com/dianobudimboja/Portfolio-Diano" rel="noopener" target="_blank">{% translate "Código deste site" %}</a></li>
+      <li><a href="{{ person.github }}" rel="me noopener" target="_blank">{% icon 'github' 15 %}GitHub</a></li>
+      <li><a href="{{ person.linkedin }}" rel="me noopener" target="_blank">{% icon 'linkedin' 15 %}LinkedIn</a></li>
+      <li><a href="https://github.com/dianobudimboja/Portfolio-Diano" rel="noopener" target="_blank">{% icon 'code' 15 %}{% translate "Código deste site" %}</a></li>
     </ul>
   </div>
 </footer>

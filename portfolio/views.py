@@ -60,9 +60,17 @@ def home(request: HttpRequest) -> HttpResponse:
     else:
         form = ContactForm()
 
+    featured = list(Project.objects.filter(featured=True))
+    present = {p.status for p in featured}
+    status_filters = [
+        (value, label, sum(p.status == value for p in featured))
+        for value, label in Project.Status.choices
+        if value in present
+    ]
     context = {
         "form": form,
-        "projects": Project.objects.filter(featured=True),
+        "projects": featured,
+        "status_filters": status_filters if len(status_filters) > 1 else [],
         "other_projects": Project.objects.filter(featured=False),
         "experience": Experience.objects.filter(kind=Experience.Kind.WORK),
         "education": Experience.objects.filter(kind=Experience.Kind.EDUCATION),
