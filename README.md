@@ -1,6 +1,6 @@
 # Diano C. Budimbo Já — Portefólio
 
-[![CI](https://github.com/dianobudimboja/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/dianobudimboja/portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/dianobudimboja/Portfolio-Diano/actions/workflows/ci.yml/badge.svg)](https://github.com/dianobudimboja/Portfolio-Diano/actions/workflows/ci.yml)
 
 **[dianobudimboja.vercel.app](https://dianobudimboja.vercel.app)** · [English](https://dianobudimboja.vercel.app/en/)
 
