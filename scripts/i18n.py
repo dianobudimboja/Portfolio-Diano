@@ -62,11 +62,14 @@ def main(check: bool) -> int:
 
     missing = [e.msgid for e in merged if not e.msgstr]
     if check:
-        stale = not MO_PATH.exists() or MO_PATH.stat().st_mtime < PO_PATH.stat().st_mtime
+        # Compare compiled catalogues by content: file dates do not survive a git checkout.
+        compiled = {e.msgid: e.msgstr for e in polib.pofile(str(PO_PATH)) if e.msgstr}
+        shipped = {e.msgid: e.msgstr for e in polib.mofile(str(MO_PATH))} if MO_PATH.exists() else {}
+        stale = compiled != {k: v for k, v in shipped.items() if k}
         extra = set(strings) - set(existing)
         problems = [f"untranslated: {m}" for m in missing] + [f"not in .po: {m}" for m in sorted(extra)]
         if stale:
-            problems.append(".mo is older than .po — run scripts/i18n.py")
+            problems.append(".mo does not match .po — run scripts/i18n.py")
         for problem in problems:
             print(problem)
         return 1 if problems else 0
