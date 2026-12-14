@@ -201,3 +201,30 @@ def test_portrait_endpoint_and_home_rendering(client, content):
     custom_home = client.get("/").content.decode()
     assert "/foto/?v=" in custom_home
     assert "diano-480.webp" not in custom_home
+
+
+def test_project_live_button_label_auto_and_custom(client, content):
+    solvo = Project.objects.get(slug="solvo")
+    solvo.live_url = "https://play.google.com/store/apps/details?id=com.solvo"
+    solvo.save()
+
+    pt_html = client.get("/projectos/solvo/").content.decode()
+    assert "Abrir na Play Store" in pt_html
+    en_html = client.get("/en/projects/solvo/").content.decode()
+    assert "Open on Play Store" in en_html
+
+    # Custom labels override automatic store detection.
+    solvo.live_label_pt = "Descarregar app Solvo"
+    solvo.live_label_en = "Get Solvo app"
+    solvo.save()
+
+    pt_custom = client.get("/projectos/solvo/").content.decode()
+    assert "Descarregar app Solvo" in pt_custom
+    en_custom = client.get("/en/projects/solvo/").content.decode()
+    assert "Get Solvo app" in en_custom
+
+    # Regular web URLs still default to "Abrir o site" / "Visit the site".
+    cientificando_pt = client.get("/projectos/cientificando/").content.decode()
+    assert "Abrir o site" in cientificando_pt
+    cientificando_en = client.get("/en/projects/cientificando/").content.decode()
+    assert "Visit the site" in cientificando_en

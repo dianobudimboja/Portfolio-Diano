@@ -46,7 +46,7 @@
       <p class="case__lead">{{ project|t:'summary' }}</p>
       {% if project.live_url or project.repo_url %}
       <div class="case__links">
-        {% if project.live_url %}<a class="button button--primary" href="{{ project.live_url }}" target="_blank" rel="noopener">{% translate "Abrir o site" %}{% icon 'arrow-up-right' 16 %}</a>{% endif %}
+        {% if project.live_url %}<a class="button button--primary" href="{{ project.live_url }}" target="_blank" rel="noopener">{{ project.live_button_label }}{% icon 'arrow-up-right' 16 %}</a>{% endif %}
         {% if project.repo_url %}<a class="button" href="{{ project.repo_url }}" target="_blank" rel="noopener">{% icon 'github' 16 %}{% translate "Ver código" %}</a>{% endif %}
       </div>
       {% endif %}

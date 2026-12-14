@@ -145,6 +145,38 @@ class ProjectAdmin(IconChoiceMixin, admin.ModelAdmin):
     list_filter = ("status", "featured")
     search_fields = ("name", "slug", "summary_pt", "summary_en")
     prepopulated_fields = {"slug": ("name",)}
+    fieldsets = (
+        (
+            None,
+            {"fields": ("name", "slug", "icon", "status", "year", "organisation", "featured", "order")},
+        ),
+        (
+            _("Links"),
+            {"fields": ("live_url", "live_label_pt", "live_label_en", "repo_url")},
+        ),
+        (
+            _("Conteúdo (PT / EN)"),
+            {
+                "fields": (
+                    "domain_pt",
+                    "domain_en",
+                    "summary_pt",
+                    "summary_en",
+                    "role_pt",
+                    "role_en",
+                    "problem_pt",
+                    "problem_en",
+                    "solution_pt",
+                    "solution_en",
+                    "highlights_pt",
+                    "highlights_en",
+                    "recognition_pt",
+                    "recognition_en",
+                    "stack",
+                )
+            },
+        ),
+    )
 
 
 @admin.register(Experience)

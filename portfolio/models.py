@@ -63,6 +63,18 @@ class Project(Localized):
 
     stack = models.JSONField(default=list, blank=True)
     live_url = models.URLField(blank=True)
+    live_label_pt = models.CharField(
+        _("Texto do botão (PT)"),
+        max_length=60,
+        blank=True,
+        help_text=_("Ex.: Abrir na Play Store, Abrir a app, Abrir o site. Se vazio, é detectado pelo link."),
+    )
+    live_label_en = models.CharField(
+        _("Texto do botão (EN)"),
+        max_length=60,
+        blank=True,
+        help_text=_("Ex.: Open on Play Store, Open app, Visit the site."),
+    )
     repo_url = models.URLField(blank=True)
 
     class Meta:
@@ -73,6 +85,18 @@ class Project(Localized):
 
     def get_absolute_url(self) -> str:
         return reverse("portfolio:project", kwargs={"slug": self.slug})
+
+    @property
+    def live_button_label(self) -> str:
+        custom = self.t("live_label")
+        if custom:
+            return custom
+        url = (self.live_url or "").lower()
+        if "play.google.com" in url:
+            return _("Abrir na Play Store")
+        if "apps.apple.com" in url:
+            return _("Abrir na App Store")
+        return _("Abrir o site")
 
 
 class Experience(Localized):
