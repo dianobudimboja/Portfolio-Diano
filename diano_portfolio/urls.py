@@ -11,6 +11,8 @@ sitemaps = {"pages": StaticViewSitemap, "projects": ProjectSitemap}
 
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
+    path("cv/<str:lang>/", views.cv_download, name="cv_download"),
+    path("foto/", views.portrait_image, name="portrait_image"),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
     path("robots.txt", views.robots_txt, name="robots"),
     path("llms.txt", views.llms_txt, name="llms"),

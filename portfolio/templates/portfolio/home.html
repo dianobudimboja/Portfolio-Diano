@@ -12,7 +12,7 @@
       "name": "{{ person.name }}",
       "alternateName": ["Diano Budimbo Já", "Diano Budimbo", "Cientista Budimbo"],
       "url": "{{ site_url }}/",
-      "image": "{{ site_url }}{% static 'portfolio/img/diano-square-512.jpg' %}",
+      "image": "{{ site_url }}{% if portrait %}{% url 'portrait_image' %}?v={{ portrait.updated_at|date:'U' }}{% else %}{% static 'portfolio/img/diano-square-512.jpg' %}{% endif %}",
       "jobTitle": "{% translate "Engenheiro de Software" %}",
       "description": "{% translate "Engenheiro de software em Luanda, Angola. Construo backends em Python e Django, interfaces em React e produtos que usam inteligência artificial." %}",
       "email": "mailto:{{ person.email }}",
@@ -49,14 +49,18 @@
       </div>
       <div class="hero__actions">
         <a class="button button--primary" href="#projectos">{% translate "Ver projectos" %}</a>
-        <a class="button" href="{% static cv_static_path %}" download>{% icon 'download' 16 %}{% translate "Descarregar CV" %}</a>
+        <a class="button" href="{{ cv_url }}" download>{% icon 'download' 16 %}{% translate "Descarregar CV" %}</a>
       </div>
     </div>
     <figure class="hero__portrait">
+      {% if portrait %}
+      <img src="{% url 'portrait_image' %}?v={{ portrait.updated_at|date:'U' }}" width="800" height="1000" alt="{% translate "Retrato de Diano C. Budimbo Já" %}" fetchpriority="high">
+      {% else %}
       <picture>
         <source type="image/webp" srcset="{% static 'portfolio/img/diano-480.webp' %} 480w, {% static 'portfolio/img/diano-800.webp' %} 800w, {% static 'portfolio/img/diano-1000.webp' %} 1000w" sizes="(min-width: 960px) 40vw, 90vw">
         <img src="{% static 'portfolio/img/diano-800.jpg' %}" width="800" height="1000" alt="{% translate "Retrato de Diano C. Budimbo Já" %}" fetchpriority="high">
       </picture>
+      {% endif %}
     </figure>
   </div>
   <div class="wrap">

@@ -49,7 +49,7 @@
       <button class="tool-button" type="button" data-theme-toggle aria-label="{% translate "Alternar tema claro ou escuro" %}">
         <span class="theme-icon theme-icon--sun">{% icon 'sun' %}</span><span class="theme-icon theme-icon--moon">{% icon 'moon' %}</span>
       </button>
-      <a class="button button--small" href="{% static cv_static_path %}" download aria-label="{% translate "Descarregar CV" %}">{% icon 'download' 16 %}<span>CV</span></a>
+      <a class="button button--small" href="{{ cv_url }}" download aria-label="{% translate "Descarregar CV" %}">{% icon 'download' 16 %}<span>CV</span></a>
       <button class="tool-button nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{% translate "Abrir menu" %}" data-label-open="{% translate "Abrir menu" %}" data-label-close="{% translate "Fechar menu" %}">
         <span class="nav-toggle__open">{% icon 'menu' %}</span><span class="nav-toggle__close">{% icon 'close' %}</span>
       </button>

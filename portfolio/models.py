@@ -1,12 +1,11 @@
 """Domain models.
 
-Portfolio content (projects, experience, skills, recognition) is authored in
-``content/portfolio.yaml`` and synchronised into the database on every
-production deploy by ``manage.py sync_content``. The YAML file is the single
-source of truth; the database is a query-friendly projection of it.
+Portfolio content (projects, experience, skills, recognition) can be seeded
+from ``content/portfolio.yaml`` via ``manage.py sync_content`` and managed
+directly in the Django admin (``/gestao/``).
 
-Contact messages are the only user-generated data and are never touched by
-the sync.
+Contact messages and uploaded CV PDFs live exclusively in the database and are
+never touched by ``sync_content``.
 
 Every human-readable field exists in Portuguese (``*_pt``) and English
 (``*_en``); :class:`Localized` resolves the active language at render time.
@@ -161,3 +160,50 @@ class ContactMessage(models.Model):
 
     def __str__(self) -> str:
         return f"{self.name} <{self.email}> — {self.created_at:%Y-%m-%d}"
+
+
+class CVDocument(models.Model):
+    """Uploaded CV PDF stored in the database so updates persist on serverless hosts."""
+
+    class Language(models.TextChoices):
+        PT = "pt", _("Português")
+        EN = "en", _("English")
+
+    language = models.CharField(_("Idioma"), max_length=5, choices=Language.choices, unique=True)
+    filename = models.CharField(_("Nome do ficheiro"), max_length=255)
+    file_size = models.PositiveIntegerField(_("Tamanho (bytes)"), default=0, editable=False)
+    data = models.BinaryField(editable=False)
+    updated_at = models.DateTimeField(_("Actualizado em"), auto_now=True)
+
+    class Meta:
+        ordering = ["language"]
+        verbose_name = _("CV (PDF)")
+        verbose_name_plural = _("CVs (PDF)")
+
+    def __str__(self) -> str:
+        return f"CV ({self.get_language_display()}) — {self.filename}"
+
+
+class PortraitPhoto(models.Model):
+    """Uploaded portrait photo stored in the database so updates persist on serverless hosts."""
+
+    label = models.CharField(_("Descrição"), max_length=120, default="Retrato principal")
+    is_active = models.BooleanField(_("Activa"), default=True)
+    filename = models.CharField(_("Nome do ficheiro"), max_length=255)
+    content_type = models.CharField(max_length=50, default="image/jpeg", editable=False)
+    file_size = models.PositiveIntegerField(_("Tamanho (bytes)"), default=0, editable=False)
+    data = models.BinaryField(editable=False)
+    updated_at = models.DateTimeField(_("Actualizada em"), auto_now=True)
+
+    class Meta:
+        ordering = ["-is_active", "-updated_at"]
+        verbose_name = _("fotografia de perfil")
+        verbose_name_plural = _("fotografias de perfil")
+
+    def __str__(self) -> str:
+        return f"{self.label} ({self.filename})"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.is_active:
+            PortraitPhoto.objects.exclude(pk=self.pk).filter(is_active=True).update(is_active=False)

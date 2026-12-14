@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.urls import translate_url
+from django.urls import reverse, translate_url
 from django.utils.translation import get_language
 
 from .middleware import THEME_SCRIPT
@@ -34,4 +34,5 @@ def site(request):
         "canonical_url": settings.SITE_URL + path,
         "theme_script": THEME_SCRIPT,
         "cv_static_path": f"portfolio/files/Diano_Budimbo_Ja_CV_{lang.upper()}.pdf",
+        "cv_url": reverse("cv_download", kwargs={"lang": lang}),
     }

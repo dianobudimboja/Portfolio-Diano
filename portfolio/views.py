@@ -2,9 +2,10 @@ import logging
 
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.staticfiles.storage import staticfiles_storage
 from django.core.cache import cache
 from django.core.mail import send_mail
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import get_language
@@ -12,7 +13,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
 from .forms import ContactForm
-from .models import Experience, Project, Recognition, SkillGroup
+from .models import CVDocument, Experience, PortraitPhoto, Project, Recognition, SkillGroup
 
 logger = logging.getLogger(__name__)
 
@@ -77,6 +78,7 @@ def home(request: HttpRequest) -> HttpResponse:
         "skill_groups": SkillGroup.objects.all(),
         "recognition": Recognition.objects.exclude(kind=Recognition.Kind.CERTIFICATE),
         "certificates": Recognition.objects.filter(kind=Recognition.Kind.CERTIFICATE),
+        "portrait": PortraitPhoto.objects.filter(is_active=True).only("id", "updated_at").first(),
     }
     status = 400 if request.method == "POST" else 200
     return render(request, "portfolio/home.html", context, status=status)
@@ -88,6 +90,34 @@ def project_detail(request: HttpRequest, slug: str) -> HttpResponse:
     index = ordered.index(project.slug)
     next_project = Project.objects.get(slug=ordered[(index + 1) % len(ordered)]) if len(ordered) > 1 else None
     return render(request, "portfolio/project.html", {"project": project, "next_project": next_project})
+
+
+@require_GET
+def cv_download(request: HttpRequest, lang: str) -> HttpResponse:
+    """Serve the CV uploaded in Admin for ``lang``, or fall back to the static PDF."""
+    if lang not in {choice for choice, _ in CVDocument.Language.choices}:
+        raise Http404
+    cv = CVDocument.objects.filter(language=lang).first()
+    if cv and cv.data:
+        safe_name = cv.filename.replace('"', "").replace("\r", "").replace("\n", "").strip()
+        if not safe_name:
+            safe_name = f"Diano_Budimbo_Ja_CV_{lang.upper()}.pdf"
+        response = HttpResponse(bytes(cv.data), content_type="application/pdf")
+        response["Content-Disposition"] = f'attachment; filename="{safe_name}"'
+        response["Cache-Control"] = "no-cache"
+        return response
+    return redirect(staticfiles_storage.url(f"portfolio/files/Diano_Budimbo_Ja_CV_{lang.upper()}.pdf"))
+
+
+@require_GET
+def portrait_image(request: HttpRequest) -> HttpResponse:
+    """Serve the active portrait uploaded in Admin, or fall back to the static photo."""
+    portrait = PortraitPhoto.objects.filter(is_active=True).first()
+    if portrait and portrait.data:
+        response = HttpResponse(bytes(portrait.data), content_type=portrait.content_type or "image/jpeg")
+        response["Cache-Control"] = "no-cache"
+        return response
+    return redirect(staticfiles_storage.url("portfolio/img/diano-800.jpg"))
 
 
 @require_GET

@@ -52,5 +52,5 @@ def icon(name: str, size: int = 18):
     return mark_safe(  # noqa: S308 — static, trusted SVG markup
         f'<svg class="icon" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         f'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-        f"{ICONS[name]}</svg>"
+        f"{ICONS.get(name, ICONS['layers'])}</svg>"
     )
